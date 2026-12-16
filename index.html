@@ -84,7 +84,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .row .bar i{position:absolute;inset:0 auto 0 0;background:var(--g);border-radius:4px}
 .row .bar.c i{background:var(--hot)}
 .row .bar em{position:absolute;left:calc(var(--w) + 8px);top:0;font-style:normal;font-weight:600;font-size:13.5px;line-height:22px;white-space:nowrap}
-.row .bar.r em{left:auto;right:calc(100% - var(--w) + 8px);color:#fff}
+.row .bar.r em{left:auto;right:calc(100% - var(--w) + 8px);color:#fff}.row .bar.b.r em{color:var(--ink)}
 .pair .bar{height:14px}.pair .bar em{line-height:14px;font-size:13px}
 .pair .bar.b i{background:light-dark(#9bc8ae,#3d7a59)}
 .pair>div:last-child{display:grid;gap:4px}
@@ -683,6 +683,8 @@ function plot(){const W=svg.clientWidth||800,H=360,L=34,R=W<560?92:110,T=26,B=34
  const c=roll(CP.Celtic);for(const [i,t] of Object.entries(RK)){o+=`<circle cx="${x(+i)}" cy="${y(c[i])}" r="5" fill="#fff"/><text x="${x(+i)}" y="${y(c[i])-12}" fill="#fff" text-anchor="middle" font-weight="700">${t}</text>`}
  svg.innerHTML=o}
 const ro=new ResizeObserver(plot);ro.observe(svg);plot();
+const fitBars=()=>{for(const b of document.querySelectorAll('.row .bar')){const w=parseFloat(b.style.getPropertyValue('--w'))||0;b.classList.toggle('r',w>62)}};
+const fitObs=new MutationObserver(fitBars);fitObs.observe(document.body,{childList:true,subtree:true});
 const M=[["2010/11","Braga",11],["2014/15","Maribor",14],["2015/16","Malmö",14],["2018/19","AEK Athens",18],["2019/20","CFR Cluj",18],["2020/21","Ferencváros",18],["2021/22","Midtjylland",18],["2025/26","Kairat Almaty",25],["2026/27","LASK",20]];
 $('missed').innerHTML=M.map(m=>`<div class="row"><span><b>${m[1]}</b><br><small>${m[0]}</small></span><div class="bar c" style="--w:${m[2]/30*100}%"><i style="width:${m[2]/30*100}%"></i><em>£${m[2]}m</em></div></div>`).join('');
 const TC=[["Fees paid",95.4,""],["Fees recovered (known)",15.9,"b"],["Fees lost (known)",43.2,"c"],["Wages paid (16 players, est.)",18.2,"c"]];
