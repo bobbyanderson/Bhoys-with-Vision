@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bhoys with Vision</title>
-<meta name="claude:search" content="A single-page independent supporters' website setting out what Celtic fans expect from the club's board, with evidence on Europe, finances, transfers and board statements. It includes a costed case for a new main stand with a stand-size slider and scenario calculator, and covers Champions League and Europa League records, a 20-year UEFA coefficient line chart, and totals what poor signings and missed Champions League seasons have cost. Green and white hooped design with bar charts and tables, like a campaign site or fan manifesto.">
+<meta name="claude:search" content="A single-page independent supporters' website setting out what Celtic fans expect from the club's board, with evidence on Europe, finances, transfers and board statements. It includes a costed case for a new main stand with a stand-size slider and scenario calculator, and covers Champions League and Europa League records, a 20-year UEFA coefficient line chart, totals what poor signings and missed Champions League seasons have cost, and sets 5, 10 and 20-year goals. Green and white hooped design with bar charts and tables, like a campaign site or fan manifesto.">
 <meta name="description" content="What Celtic supporters expect from the board, and the evidence behind it: 20 years in Europe, the money, the transfers, what the board said, and the case for a new main stand.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -153,6 +153,15 @@ svg.ill{width:100%;height:auto;display:block}
 .slider{max-width:760px}.slider input{width:100%;height:44px;accent-color:#fff;margin:6px 0 0}.slider input:focus-visible{outline:3px solid var(--hot);outline-offset:2px}.model{margin-top:36px;border-top:2px solid var(--ink);padding-top:20px}.model h4{font:700 16px/1.3 Archivo,sans-serif;margin:0 0 4px}.coefb{background:var(--g);color:#fff}.coefb .lede,.coefb .note{color:#d8efe2}.coefb .track{background:linear-gradient(90deg,rgba(255,255,255,.4),rgba(255,255,255,.4)) center/100% 2px no-repeat}.coefb .track .a{background:var(--g);border-color:#fff}.coefb .track .b{background:#fff}.coefb .track.c .b{background:var(--hot)}.coefb .axis{color:#d8efe2}
 #coef text{font:13px Inter,sans-serif}
 .wdl{display:flex;height:22px;border-radius:4px;overflow:hidden;gap:2px}.wdl i{display:block;height:100%}.wdl .w{background:var(--g)}.wdl .d{background:light-dark(#b9c6be,#4a5a51)}.wdl .l{background:var(--hot)}
+.goals{background:var(--bg)}
+.gl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:24px}
+@media(max-width:900px){.gl{grid-template-columns:minmax(0,1fr)}}
+.gl>div{border-top:6px solid var(--g);padding-top:14px}
+.gl .when{font:800 clamp(44px,6vw,72px)/1 Archivo,sans-serif;color:var(--g);margin:0 0 8px}
+:root[data-theme=dark] .gl .when{color:#5fbf8b}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .gl .when{color:#5fbf8b}}
+.gl h3{font-size:22px}
+.gl ul{padding-left:18px;margin:0 0 12px}.gl li{margin-bottom:10px}
+.gl .why{font-size:14.5px;color:var(--mute);border-left:3px solid var(--hot);padding-left:10px}
 .costb{background:var(--hotb)}.row .bar.b i{background:light-dark(#9bc8ae,#3d7a59)}.costb .big{border-color:var(--hot)}
 footer{background:var(--ink);color:var(--bg);font-size:14px}
 footer a{color:var(--bg)}
@@ -171,7 +180,7 @@ footer .note{color:light-dark(#b7c4bc,#3e4d45)}
 <nav aria-label="Sections"><div class="in">
 <b>Bhoys with Vision</b>
 <div class="scroll">
-<a href="#expect">What we expect</a><a href="#europe">Europe</a><a href="#ucl">Champions League</a><a href="#uel">Europa League</a><a href="#trend">20-year trend</a><a href="#money">Money</a><a href="#transfers">Transfers</a><a href="#cost">What it's cost</a><a href="#board">The board said</a><a href="#rules">UEFA rules</a><a href="#stand">New main stand</a><a href="#sources">Sources</a>
+<a href="#expect">What we expect</a><a href="#europe">Europe</a><a href="#ucl">Champions League</a><a href="#uel">Europa League</a><a href="#trend">20-year trend</a><a href="#money">Money</a><a href="#transfers">Transfers</a><a href="#cost">What it's cost</a><a href="#board">The board said</a><a href="#rules">UEFA rules</a><a href="#stand">New main stand</a><a href="#goals">Our goals</a><a href="#sources">Sources</a>
 </div></div></nav>
 
 <header class="hero">
@@ -501,6 +510,50 @@ footer .note{color:light-dark(#b7c4bc,#3e4d45)}
 <p style="margin-top:26px">There's a second benefit. Under UEFA's squad cost rule, every extra pound of revenue lets Celtic spend 70p more on the squad. <b id="uefa"></b></p>
 <p>And it's affordable. Celtic hold £66.4m in cash with almost no debt, and UEFA excludes stadium spending from its break-even test. Liverpool and Tottenham both funded stands with loans repaid from the new income. The board said in 2025 a new main stand was "not viable while we remain in the SPFL". The numbers above suggest otherwise.</p>
 <p class="note">Biggest risks: build costs overrunning (Selhurst Park went from about £75m to £200m), lost seats during construction, and hospitality demand in Glasgow being softer than assumed. The cautious scenario allows for most of this.</p>
+</div></section>
+
+<section class="band goals" id="goals"><div class="in">
+<h2>What we expect: realistic goals for the next 20 years</h2>
+<p class="lede">Nothing here is a fantasy. Every target has already been reached by a club with less money than Celtic, or is something the board has already said it wants.</p>
+<div class="gl">
+<div>
+<p class="when">By 2031</p>
+<h3>The next 5 years: stop the rot</h3>
+<ul>
+<li><b>Champions League league phase in at least 4 of 5 seasons.</b> The board's own stated objective, and the minimum the club's revenue supports.</li>
+<li><b>No more exits to smaller clubs.</b> Nine since 2014 is nine too many.</li>
+<li><b>Win a European knockout tie after Christmas.</b> It hasn't happened in 20 seasons (0 of 10).</li>
+<li><b>Back into UEFA's top 35.</b> Bodø/Glimt and Ferencváros got there on far less money.</li>
+<li><b>Fewer bad signings.</b> Cut poor-value signings from 36% of £1m+ deals to under 20%.</li>
+<li><b>A published, costed plan</b> for the main stand, the academy and medical and sports science, with dates, and planning approval for the stand.</li>
+</ul>
+<p class="why">Why it's realistic: Celtic are already well inside UEFA's financial rules, have £66m in cash, and won 3 of 8 Champions League league-phase games as recently as 2024/25.</p>
+</div>
+<div>
+<p class="when">By 2036</p>
+<h3>The next 10 years: belong at the top table</h3>
+<ul>
+<li><b>Champions League football every season.</b></li>
+<li><b>Reach the Champions League last 16 at least twice,</b> and a Europa League quarter-final.</li>
+<li><b>UEFA top 25,</b> where Celtic's revenue says they should be. PSV were level with Celtic in 2022 and are now 26th.</li>
+<li><b>The new main stand open:</b> about 70,000 or more capacity, with hospitality, dining and events open 365 days a year.</li>
+<li><b>The best academy in Scotland,</b> producing at least one first-team regular a season and a big sale every few years, as Tierney did.</li>
+</ul>
+<p class="why">Why it's realistic: the stand pays for itself in about 9 years in our central case, and every extra pound of revenue lifts what UEFA lets Celtic spend on the squad.</p>
+</div>
+<div>
+<p class="when">By 2046</p>
+<h3>The next 20 years: a European club again</h3>
+<ul>
+<li><b>A settled top-20 club in UEFA's rankings,</b> with the Champions League knockout rounds as a normal season, not a one-off.</li>
+<li><b>A European quarter-final or better</b> within the 20 years.</li>
+<li><b>Celtic Park fully modernised,</b> with the promised hotel and museum finally built.</li>
+<li><b>A squad built to compete, not just to sell:</b> the best players kept through their peak more often, funded by Champions League and stadium income instead of relying on one big sale a year.</li>
+</ul>
+<p class="why">Why it's realistic: Celtic were 24th in Europe as recently as 2007, with less revenue than they have today.</p>
+</div>
+</div>
+<p class="note">These are the supporters' targets, set from the evidence on this page. They're not club commitments. We'll measure the board against them every season.</p>
 </div></section>
 
 <footer class="band" id="sources"><div class="in">
