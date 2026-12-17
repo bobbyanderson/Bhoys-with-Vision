@@ -6,6 +6,14 @@
 <title>Bhoys with Vision</title>
 <meta name="claude:search" content="A single-page independent supporters' website setting out what Celtic fans expect from the club's board, with evidence on Europe, finances, transfers and board statements. It includes a costed case for a new main stand with a stand-size slider and scenario calculator, and covers Champions League and Europa League records, a 20-year UEFA coefficient line chart, totals what poor signings and missed Champions League seasons have cost, and sets 5, 10 and 20-year goals. Green and white hooped design with bar charts and tables, like a campaign site or fan manifesto.">
 <meta name="description" content="What Celtic supporters expect from the board, and the evidence behind it: 20 years in Europe, the money, the transfers, what the board said, and the case for a new main stand.">
+<script>
+/* Cookie consent: runs before any ads or analytics. Nothing that sets cookies runs until the visitor accepts. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+(function(){var c=null;try{c=localStorage.getItem('bwv-consent')}catch(e){}
+var g=c==='yes'?'granted':'denied';
+gtag('consent','default',{ad_storage:g,ad_user_data:g,ad_personalization:g,analytics_storage:g,wait_for_update:500});
+(window.adsbygoogle=window.adsbygoogle||[]).pauseAdRequests=c==='yes'?0:1;})();
+</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8123212470729328"
      crossorigin="anonymous"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -220,6 +228,16 @@ footer li{margin-bottom:9px}
 .wdl i{flex:0 0 calc((100% - 14px) / 8);border-radius:3px}.wdl{border-radius:0;margin-bottom:4px}
 #rankvpoints>div{color:var(--ink)}#rankvpoints p b{color:var(--ink)}
 @media(max-width:600px){body{font-size:16px}.band{padding-block:48px}.stack tr{padding-block:14px}.stack td{padding-block:4px}}
+
+#cookiebar{position:fixed;z-index:50;left:16px;right:16px;bottom:16px;max-width:560px;margin-inline:auto;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--g);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:18px 20px;font-size:15px;line-height:1.55}
+#cookiebar[hidden]{display:none}
+#cookiebar p{margin:0 0 14px;max-width:none}
+#cookiebar .cb{display:flex;flex-wrap:wrap;gap:10px}
+#cookiebar button{flex:1 1 140px;font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;cursor:pointer;border:2px solid var(--g)}
+#cookiebar .yes{background:var(--g);color:#fff}
+#cookiebar .no{background:transparent;color:var(--ink)}
+#cookiebar button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+footer .cookielink{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -791,6 +809,7 @@ footer li{margin-bottom:9px}
 <li><a href="https://www.fulhamish.co.uk/p/2025-05-14-champagne-by-the-thames-silence-in-the-stands-fulhams-luxury-gamble">Fulhamish, 2025: Riverside Stand</a></li>
 <li><a href="https://footballgroundguide.com/news/how-tottenhams-multi-million-nfl-stadium-is-turning-into-one-of-footballs-most-lucrative-ventures">Football Ground Guide: Tottenham events income</a></li>
 </ul>
+<p class="note">Cookies: this site uses cookies for advertising (Google AdSense) and visitor statistics only if you accept them. You can change your choice at any time. <button type="button" class="cookielink" id="cookieopen">Cookie settings</button></p>
 <p class="note">Independent supporters' site. Not affiliated with, or endorsed by, Celtic FC or Celtic plc. Quotes are reproduced for comment and criticism, with links to their sources.</p>
 </div></footer>
 
@@ -936,6 +955,36 @@ document.querySelectorAll('.sc button').forEach(b=>b.addEventListener('click',()
 $('seats').addEventListener('input',()=>draw(cur));
 draw(1);
 }
+</script>
+<div id="cookiebar" role="dialog" aria-modal="false" aria-labelledby="cookietitle" hidden>
+<p><b id="cookietitle">Cookies on Bhoys with Vision</b><br>We'd like to use cookies to count visitors and to show ads that help pay for the site. They're only set if you accept. The site works the same either way.</p>
+<div class="cb"><button type="button" class="yes" id="cookieyes">Accept cookies</button><button type="button" class="no" id="cookieno">Reject cookies</button></div>
+</div>
+<script>
+(function(){
+var bar=document.getElementById('cookiebar');
+function get(){try{return localStorage.getItem('bwv-consent')}catch(e){return null}}
+function set(v){try{localStorage.setItem('bwv-consent',v)}catch(e){}}
+function loadAnalytics(){
+  /* Analytics that need consent go here, e.g. a script tag added with JavaScript.
+     Google Analytics 4 can instead go in the head as normal: Consent Mode above keeps it cookie-free until someone accepts. */
+}
+function grant(){
+  gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
+  (window.adsbygoogle=window.adsbygoogle||[]).pauseAdRequests=0;
+  loadAnalytics();
+}
+function deny(){
+  gtag('consent','update',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
+  (window.adsbygoogle=window.adsbygoogle||[]).pauseAdRequests=1;
+}
+var c=get();
+if(c==='yes')loadAnalytics();
+else if(c!=='no')bar.hidden=false;
+document.getElementById('cookieyes').onclick=function(){var was=get();set('yes');bar.hidden=true;if(was!=='yes')grant()};
+document.getElementById('cookieno').onclick=function(){var was=get();set('no');bar.hidden=true;deny();if(was==='yes')location.reload()};
+document.getElementById('cookieopen').onclick=function(){bar.hidden=false;document.getElementById('cookieyes').focus()};
+})();
 </script>
 </body>
 </html>
