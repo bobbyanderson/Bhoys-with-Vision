@@ -163,7 +163,20 @@ svg.ill{width:100%;height:auto;display:block}
 .gl h3{font-size:22px}
 .gl ul{padding-left:18px;margin:0 0 12px}.gl li{margin-bottom:10px}
 .gl .why{font-size:14.5px;color:var(--mute);border-left:3px solid var(--hot);padding-left:10px}
-.costb{background:var(--hotb)}.row .bar.b i{background:light-dark(#9bc8ae,#3d7a59)}.costb .big{border-color:var(--hot)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps>div{background:var(--bg);border:1px solid var(--line);border-top:4px solid var(--g);border-radius:8px;padding:14px}
+.steps>div.bad{border-top-color:var(--hot)}.steps>div.bad strong{color:var(--hot)}
+.steps b{font-size:14px;color:var(--mute)}.steps strong{display:block;font:800 30px/1.1 Archivo,sans-serif;margin:4px 0 6px}.steps p{margin:0;font-size:15px}
+.mlist{padding-left:18px;max-width:80ch}.mlist li{margin-bottom:8px}
+.costb{background:var(--hotb)}.pk{display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 0 8px;font-size:13.5px}.pk i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}.pw,.pl .w{background:light-dark(#9bc8ae,#3d7a59)}.po,.pl .o{background:var(--g)}.pl .neg{background:var(--hot)}
+.pl .yr{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px;align-items:center;padding:5px 0;border-top:1px solid var(--line);font-size:14px}
+.pl .yr>b{font-weight:600}.pl .yr>b small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.pl .pr{display:grid;grid-template-columns:var(--z) minmax(0,1fr);height:15px;margin:2px 0;font-size:12.5px;line-height:15px}
+.pl .pr span{position:relative}.pl .pr .l{border-right:1px solid var(--ink)}
+.pl .pr i{position:absolute;top:1px;bottom:1px;border-radius:2px}.pl .pr .l i{right:0}.pl .pr .r i{left:0}
+.pl .pr em{position:absolute;font-style:normal;white-space:nowrap;font-variant-numeric:tabular-nums}
+.row .bar.b i{background:light-dark(#9bc8ae,#3d7a59)}.costb .big{border-color:var(--hot)}
 footer{background:var(--ink);color:var(--bg);font-size:14px}
 footer a{color:var(--bg)}
 footer ul{padding-left:18px;margin:6px 0 16px;columns:2 300px;column-gap:32px}
@@ -173,6 +186,40 @@ footer .note{color:light-dark(#b7c4bc,#3e4d45)}
 
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:12.5px}.stack td:empty{display:none}
 .row{grid-template-columns:6.5em minmax(0,1fr)}.rank .r{grid-template-columns:6.5em minmax(0,1fr) 4.5em}.axis{margin-left:calc(6.5em + 10px);margin-right:calc(4.5em + 10px)}}
+
+/* readability: more breathing room (Bobby, 17 Dec) */
+body{font-size:17px;line-height:1.7}
+p{margin:0 0 1.3em}
+h2{margin-bottom:.55em}
+h3{margin:0 0 .65em}
+h4{margin-bottom:.7em}
+:is(p,ul,ol,table,.scroll,.rows,.big,.steps,svg,.note,.pk,.pl,.rank,.axis)+h3{margin-top:1.8em}
+.band{padding-block:clamp(52px,6.5vw,104px)}
+.lede{line-height:1.6;margin-bottom:1.6em}
+small,.note{line-height:1.6}
+.note{margin-top:.8em}
+li{line-height:1.65}
+.grid2{gap:clamp(36px,5vw,64px)}
+.model{margin-top:clamp(48px,6vw,72px);padding-top:28px}
+.model>p{margin-bottom:1.2em}
+.asks div{padding:24px 18px 26px 0}.asks b{margin-bottom:8px;line-height:1.3}.rules b,.phases b,.steps b{line-height:1.35}.asks p{line-height:1.65}
+.big{margin:26px 0 38px}.big div{padding:18px 18px 18px 0}.big span{display:block;margin-top:8px;line-height:1.5}
+th,td{padding:13px 14px 13px 0;line-height:1.55}
+.rows{gap:16px;margin:24px 0}
+.steps{gap:18px;margin-top:20px}.steps>div{padding:20px}.steps p{line-height:1.6}
+.mlist li{margin-bottom:14px}
+.gl li{margin-bottom:14px}.gl .why{line-height:1.6;padding-left:14px}
+.quote{padding:28px 0;row-gap:14px}.quote p{margin:0 0 12px}.quote cite{margin-top:12px}
+.rules{gap:22px;margin-top:28px}.rules div{padding:24px}.rules b{margin-bottom:6px}
+.phases{gap:28px}.phases p{line-height:1.6}
+.kf div{padding:18px 18px}.kf span{display:block;margin-top:6px;line-height:1.45}
+.strip{padding:24px}
+.pl .yr{padding:8px 0}
+footer li{margin-bottom:9px}
+.row small{line-height:1.4;display:inline-block}
+.wdl i{flex:0 0 calc((100% - 14px) / 8);border-radius:3px}.wdl{border-radius:0;margin-bottom:4px}
+#rankvpoints>div{color:var(--ink)}#rankvpoints p b{color:var(--ink)}
+@media(max-width:600px){body{font-size:16px}.band{padding-block:48px}.stack tr{padding-block:14px}.stack td{padding-block:4px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -181,7 +228,7 @@ footer .note{color:light-dark(#b7c4bc,#3e4d45)}
 <nav aria-label="Sections"><div class="in">
 <b>Bhoys with Vision</b>
 <div class="scroll">
-<a href="#expect">What we expect</a><a href="#europe">Europe</a><a href="#ucl">Champions League</a><a href="#uel">Europa League</a><a href="#trend">20-year trend</a><a href="#money">Money</a><a href="#transfers">Transfers</a><a href="#cost">What it's cost</a><a href="#board">The board said</a><a href="#rules">UEFA rules</a><a href="#stand">New main stand</a><a href="#goals">Our goals</a><a href="#sources">Sources</a>
+<a href="#expect">What we expect</a><a href="#europe">Europe</a><a href="#ucl">Champions League</a><a href="#uel">Europa League</a><a href="#trend">20-year trend</a><a href="#money">Money</a><a href="#transfers">Transfers</a><a href="#cost">What it's cost</a><a href="#benchmark">Porto and Ajax</a><a href="#board">The board said</a><a href="#agm">Year by year</a><a href="#rules">UEFA rules</a><a href="#stand">New main stand</a><a href="#goals">Our goals</a><a href="#sources">Sources</a>
 </div></div></nav>
 
 <header class="hero">
@@ -194,7 +241,7 @@ footer .note{color:light-dark(#b7c4bc,#3e4d45)}
 <div><strong>10 of 20</strong><span>seasons in the Champions League proper since 2006/07</span></div>
 <div><strong>6 in a row</strong><span>Champions League qualifying campaigns lost, 2018 to 2026</span></div>
 <div><strong>0 of 10</strong><span>knockout ties won after Christmas in 20 seasons</span></div>
-<div><strong>48th → 51st</strong><span>UEFA club ranking, 2017 to now, while rivals climbed</span></div>
+<div><strong>48th → 51st</strong><span>UEFA club ranking position, 2017 to now, while rivals climbed. Coefficient points barely moved: 42.8 to 44.0</span></div>
 </div>
 </div>
 <div class="strip">
@@ -290,21 +337,26 @@ footer .note{color:light-dark(#b7c4bc,#3e4d45)}
 
 <section class="band coefb" id="trend"><div class="in">
 <h2>Twenty years of standing still while smaller clubs climb</h2>
-<p class="lede">Celtic's five-season UEFA points total has stayed between 31 and 44 since 2012. In 2007 Celtic ranked 24th in Europe. A record that flat now leaves them 51st, while clubs with a fraction of Celtic's money have gone straight past.</p>
+<p class="lede">Celtic's UEFA coefficient, the points earned over five seasons, has stayed between 31 and 44 since 2012. In 2007 Celtic's ranking position was 24th in Europe. Points that flat now leave them 51st, while clubs with a fraction of Celtic's money have gone straight past.</p>
+<div class="steps" id="rankvpoints" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))">
+<div><b>Ranking position</b><strong>51st</strong><p>Where Celtic sit among Europe's clubs in UEFA's club ranking. 1st is best. This is the live table in December 2026. In the final table for 2025/26, published in the summer, Celtic were <b>58th</b>.</p></div>
+<div><b>Coefficient points</b><strong>44.0</strong><p>The UEFA points Celtic earned over the last five seasons: points for wins, draws and how far they got. The ranking position is decided by sorting every club by this total.</p></div>
+<div class="bad"><b>Why both matter</b><strong>Flat isn't safe</strong><p>Celtic's points have barely changed in a decade, but other clubs keep earning more. So Celtic slip down the ranking even in years their points hold steady.</p></div>
+</div>
 <svg id="coef" class="ill" role="img" aria-label="Line chart of five-season UEFA points, 2011/12 to 2026/27, for Celtic, Bodø/Glimt, Ferencváros, Midtjylland and Qarabağ" height="360"></svg>
-<p class="note">Each point is the club's total UEFA points over the previous five seasons, the measure UEFA ranks clubs on. Numbers above Celtic's line are their ranking at each snapshot. More points have been on offer since the 36-team format began in 2024/25, which lifts everyone's recent totals. Before 2018 UEFA also added part of each country's coefficient to the rankings, so the early ranks aren't exactly comparable. A few early seasons for Ferencváros and Qarabağ weren't collected and count as zero; both were ranked outside the top 100 then. Source: UEFA.com club coefficients.</p>
+<p class="note">Each point on the line is the club's coefficient: its total UEFA points over the previous five seasons, which decides the ranking. Numbers above Celtic's line are Celtic's ranking position at each snapshot. More points have been on offer since the 36-team format began in 2024/25, which lifts everyone's recent totals. Before 2018 UEFA also added part of each country's coefficient to the rankings, so the early ranking positions aren't exactly comparable. A few early seasons for Ferencváros and Qarabağ weren't collected and count as zero; both were ranked outside the top 100 then. Source: UEFA.com club coefficients.</p>
 <div class="grid2" style="margin-top:24px">
 <div>
 <h3>Smaller clubs have overtaken Celtic</h3>
-<p class="note" style="margin-bottom:6px">UEFA club ranking, 2017 (hollow) to December 2026 (filled). Further right is better.</p>
+<p class="note" style="margin-bottom:6px">UEFA club ranking position (not points), 2017 (hollow) to the live table in December 2026 (filled). Further right is better.</p>
 <div class="rank" id="rank"></div>
 <div class="axis"><span>300th</span><span>100th</span><span>30th</span></div>
-<p class="note" style="margin-top:14px">Bodø/Glimt had no European ranking points before 2020/21; shown from 94th in 2022. Five-season points now: Bodø/Glimt 60.0, Ferencváros 57.25, Midtjylland 46.25, Celtic 44.0, Qarabağ 36.25. Before 2018 UEFA included part of each country's coefficient, so 2017 is on a slightly different scale.</p>
+<p class="note" style="margin-top:14px">Bodø/Glimt had no UEFA coefficient points before 2020/21; shown from 94th in 2022. Coefficient points now (five seasons): Bodø/Glimt 60.0, Ferencváros 57.25, Midtjylland 46.25, Celtic 44.0, Qarabağ 36.25. Before 2018 UEFA included part of each country's coefficient, so 2017 is on a slightly different scale.</p>
 </div>
 
 <div>
 <h3>What the line shows</h3>
-<p>Celtic's best single seasons (16.9 points in 2012/13 and 16.0 in 2024/25) were followed by slumps, so the five-season total never builds. Bodø/Glimt went from no ranking points before 2020/21 to 60 points. Ferencváros climbed from 304th to 35th. Midtjylland have just passed Celtic.</p>
+<p>Celtic's best single seasons (16.9 points in 2012/13 and 16.0 in 2024/25) were followed by slumps, so the five-season total never builds. Bodø/Glimt went from no coefficient points before 2020/21 to 60 points. Ferencváros climbed from 304th to 35th in the ranking. Midtjylland have just passed Celtic.</p>
 <p>Midtjylland, Ferencváros and Bodø/Glimt all earn less than Celtic. Better results in Europe are about how the club is run, not how much money it has.</p>
 </div>
 </div>
@@ -315,17 +367,17 @@ footer .note{color:light-dark(#b7c4bc,#3e4d45)}
 <p class="lede">Celtic earn as much as PSV and Feyenoord and far more than the clubs passing them. Yet over the last five seasons they earned fewer UEFA points than all of them bar Qarabağ.</p>
 <div class="grid2">
 <div>
-<h3>Revenue against UEFA points, 2021/22 to 2025/26</h3>
-<p class="note">Light bar: one recent year's revenue (€m). Dark bar: five-season UEFA points.</p>
+<h3>Revenue against UEFA coefficient points, 2021/22 to 2025/26</h3>
+<p class="note">Light bar: one recent year's revenue (€m). Dark bar: UEFA coefficient points over five seasons (not ranking position).</p>
 <div class="rows pair" id="peers"></div>
 <p class="note">Revenue is one recent year (FY2024/25 or calendar 2024) and is approximate for the smaller clubs. Midtjylland don't publish revenue. Celtic's dropped to £111m (about €131m) in 2025/26 without the Champions League.</p>
 </div>
 <div>
 <h3>Transfer spend, 2021/22 to 2025/26</h3>
 <div class="rows" id="spend"></div>
-<p>Celtic spent about <b>€156m</b> on fees in five seasons, almost as much as Bodø/Glimt, Ferencváros and Midtjylland combined (€159m). All three now rank above Celtic.</p>
-<p>In 2022 PSV and Celtic were level, 50th and 51st on 33 points. With similar revenue, PSV are now 26th and Celtic 58th. Rangers earned 59.25 points to Celtic's 44 on about two-thirds of Celtic's revenue.</p>
-<p>If Celtic turned revenue into results at PSV and Feyenoord's rate, they'd have about <b>73 points and rank around 25th</b>. <span class="est">Estimate</span> It's a guide, not a forecast: the Dutch league ranks higher, which makes qualifying easier.</p>
+<p>Celtic spent about <b>€156m</b> on fees in five seasons, almost as much as Bodø/Glimt, Ferencváros and Midtjylland combined (€159m). All three now sit above Celtic in UEFA's club ranking.</p>
+<p>In 2022 PSV and Celtic were level: 50th and 51st in the ranking, both on 33 coefficient points. With similar revenue, PSV are now 26th and Celtic 58th in the final 2025/26 ranking. Rangers earned 59.25 coefficient points to Celtic's 44 on about two-thirds of Celtic's revenue.</p>
+<p>If Celtic turned revenue into results at PSV and Feyenoord's rate, they'd have about <b>73 coefficient points, enough for a ranking position around 25th</b>. <span class="est">Estimate</span> It's a guide, not a forecast: the Dutch league ranks higher, which makes qualifying easier.</p>
 </div>
 </div>
 </div></section>
@@ -347,9 +399,9 @@ footer .note{color:light-dark(#b7c4bc,#3e4d45)}
 <div>
 <h3>Where the money went</h3>
 <div class="scroll"><table class="stack">
-<thead><tr><th>Player</th><th class="n">Fee</th><th>How it ended</th><th class="n">Lost</th></tr></thead>
+<thead><tr><th>Player</th><th class="n">Fee</th><th class="n">Cost on the books a year</th><th>How it ended</th><th class="n">Lost</th></tr></thead>
 <tbody id="poor"></tbody></table></div>
-<p class="note">Poor value means a fee of £1m or more, then sold for under about 75% of it, released, or loaned out within two seasons. "At least" where the resale fee was undisclosed. <span class="est">Our judgement</span></p>
+<p class="note">Poor value means a fee of £1m or more, then sold for under about 75% of it, released, or loaned out within two seasons. "At least" where the resale fee was undisclosed. Yearly cost assumes a four-year contract, because the ledger doesn't record contract lengths. <span class="est">Our judgement</span></p>
 </div>
 <div>
 <h3>Where it worked</h3>
@@ -358,6 +410,51 @@ footer .note{color:light-dark(#b7c4bc,#3e4d45)}
 <tbody id="best"></tbody></table></div>
 <p class="note">Headline fees only. Add-ons and sell-on clauses are extra. Tierney came through the academy, which is why the academy matters.</p>
 </div>
+</div>
+<div class="model" id="amort">
+<h3>How transfer fees really hit the accounts</h3>
+<p>Clubs don't book a transfer fee all at once. They spread it evenly over the player's contract. This is called <b>amortisation</b>. It explains why big sales make the books look healthy, and why flops keep costing money long after the mistake is made.</p>
+<div class="steps">
+<div><b>Buy</b><strong>£10m</strong><p>on a five-year deal. The accounts show <b>£2m a year</b>, even if the cash went out up front. UEFA now caps this at five years, however long the contract.</p></div>
+<div><b>Sell</b><strong>+£11m</strong><p>profit if he's sold for £15m after three years. Only £4m is left on the books, so the profit is the fee minus that. An academy player cost nothing to buy, so almost the whole fee is profit.</p></div>
+<div class="bad"><b>Flop</b><strong>−£6m</strong><p>written off in one go if he's released after two years. The unused £6m can't be spread any more. Until then he cost £2m a year plus wages.</p></div>
+</div>
+<div class="grid2" style="margin-top:20px">
+<div>
+<h4>What it looks like at Celtic</h4>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Player</th><th>What happened</th><th class="n">Profit or loss in the accounts</th></tr></thead>
+<tbody>
+<tr><td><b>Kieran Tierney</b></td><td>Academy graduate, sold for £25m in 2019</td><td class="n">about +£25m</td></tr>
+<tr><td><b>Matt O'Riley</b></td><td>£1.5m in Jan 2022, sold for £26m in 2024</td><td class="n">about +£25m</td></tr>
+<tr><td><b>Jota</b></td><td>£6.4m in 2022, sold for £25m a year later</td><td class="n">about +£20m</td></tr>
+<tr><td><b>Vasilis Barkas</b></td><td>£5m in 2020, left for nothing in 2023</td><td class="n hotc">−£5m, plus wages</td></tr>
+</tbody></table></div>
+<p class="note">Estimates from the headline fees, assuming four to five-year contracts. <span class="est">Estimate</span></p>
+</div>
+<div>
+<h4>In Celtic's own accounts</h4>
+<div class="big" style="margin:6px 0 0">
+<div><strong>£15.4m</strong><span>amortisation in 2025/26, up from £13.8m. That's the yearly cost of past fees</span></div>
+<div><strong>£31.5m</strong><span>profit on player sales in 2024/25, then £16.0m in 2025/26</span></div>
+</div>
+<p class="note" style="margin-top:10px"><span class="pub">Published</span> Celtic plc results for the years to June 2025 and June 2026.</p>
+</div>
+</div>
+<h4 style="margin-top:18px">Why it matters for Celtic</h4>
+<ul class="mlist">
+<li><b>Big sales flatter the books.</b> A player bought cheap or from the academy turns almost his whole fee into profit. That's how one or two sales a year keep Celtic's accounts healthy, even when the squad is weaker.</li>
+<li><b>Flops cost every year.</b> A failed signing goes on costing his share of the fee, plus wages, every season until he's sold or released. Then whatever's left is written off at once.</li>
+<li><b>It counts against UEFA's limit.</b> Amortisation sits beside wages in UEFA's 70% squad cost cap. Each signing eats into that limit for every year of his deal, not just once. Bad signings shrink the room left for good ones.</li>
+<li><b>Longer deals make fees look smaller.</b> A £10m player on five years costs £2m a year, against £3.3m on three. Better recruitment matters more than bigger fees.</li>
+</ul>
+</div>
+<div class="model" id="profit">
+<h3>Take away player sales and Celtic lose money most years</h3>
+<p>Celtic's yearly profit looks healthy, but much of it comes from selling players. Strip out the profit on sales and the club made a loss in <b>5 of the last 10 years</b>. Every one of those was a year without Champions League group or league-phase football. In those five years the football business lost <b>£97m</b> before sales covered it. Over the whole ten years Celtic made <b>£128m</b> profit in total, while player sales alone brought in <b>£168m</b>.</p>
+<div class="pk"><span><i class="pw"></i>Profit as reported</span><span><i class="po"></i>Profit without player sales</span></div>
+<div class="pl" id="pl"></div>
+<p class="note">£m, profit before tax, years to 30 June. "Without player sales" is the reported profit minus Celtic's published profit on disposal of player registrations. ★ = Champions League group or league phase that season. <span class="pub">Published</span> All ten years come from Celtic plc's annual results; none are estimates. For 2022 to 2026 we used the figures as compiled by StockAnalysis from those results.</p>
 </div>
 <div class="model">
 <h3>Is the model working?</h3>
@@ -399,7 +496,51 @@ footer .note{color:light-dark(#b7c4bc,#3e4d45)}
 <p class="note">32 signings of £1m or more that were sold at a big loss, released, or loaned out within two seasons. The £43.2m counts only deals where both fees are public. 13 resale fees were undisclosed and 5 players are still under contract, so the real loss is higher. Wages are SalarySport estimates for 16 of the 32. Celtic don't publish wages, so the other 16 aren't counted. <span class="est">Wages estimated</span></p>
 </div>
 </div>
-<p class="note">Not counted: lost UEFA ranking points, which made later qualifying harder; lost sponsorship value; and the lower sale value of players who missed Champions League exposure.</p>
+<p class="note">Not counted: lost UEFA coefficient points, which made later qualifying harder; lost sponsorship value; and the lower sale value of players who missed Champions League exposure.</p>
+</div></section>
+
+<section class="band alt" id="benchmark"><div class="in">
+<h2>The clubs Lawwell compared us to went somewhere. Celtic didn't.</h2>
+<p class="lede">The board has measured Celtic against Porto and Ajax for 15 years. Since then Celtic's income has nearly trebled and caught up with both. Their European results haven't.</p>
+<div class="quote"><div><blockquote>“Looking at last season's Europa League finalists, Braga and Porto, there's no-one that can tell me that Celtic can't match up well with either of those teams.”</blockquote><cite>Peter Lawwell, chief executive, July 2011 <span class="est">Check</span></cite></div><div><p>Porto ranked 8th in Europe that summer. Celtic were 54th. Fifteen years on, Porto are 20th and Celtic are 58th. Braga, the other club he named, are 33rd.</p><span class="src">Source: <a href="https://videocelts.com/2011/07/blogs/lawwell-sets-europa-league-target/">VideoCelts, 28 Jul 2011</a></span></div></div>
+<div class="quote"><div><blockquote>“Would you take Rangers winning the league for four years to maybe reach a Champions League semi-final?”</blockquote><cite>Peter Lawwell at the 2019 AGM, asked whether Celtic wanted to be an Ajax or a selling club</cite></div><div><p>Ajax reached that semi-final in 2019 on <b>less money than Celtic</b>: €93m revenue in 2017/18 against Celtic's £101.6m (about €115m). The same summer Celtic lost a Champions League qualifier to AEK Athens.</p><span class="src">Sources: <a href="https://www.scotsman.com/sport/football/celtic/would-you-take-rangers-winning-the-league-for-4-years-to-maybe-reach-a-champions-league-semi-peter-lawwell-on-celtic-ambition-kieran-tierney-s-transfer-to-arsenal-and-hotel-and-museum-plans-1-5053237">The Scotsman</a>, <a href="https://stockanalysis.com/quote/ams/AJAX/revenue/">Ajax revenue</a></span></div></div>
+<div class="quote"><div><blockquote>“I don't see any barrier if you compare Celtic to Manchester United or Arsenal, the top clubs down there.”</blockquote><cite>Peter Lawwell, chief executive, 21 November 2014</cite></div><div><p>UEFA ranked Manchester United 6th and Arsenal 9th that year. Celtic were <b>62nd</b>, three months after losing a Champions League play-off to Maribor. Twelve years on, Celtic are 58th.</p><span class="src">Sources: <a href="https://www.hellorayo.co.uk/clyde/sport/news/biggest-club-lawwell">Clyde 1, 21 Nov 2014</a>, UEFA.com club coefficients</span></div></div>
+<div class="quote"><div><blockquote>“It's not by chance or by luck that we're viewed as one of the best run football clubs in Europe, if not the world.”</blockquote><cite>Peter Lawwell, chairman, AGM, November 2023 <span class="est">Check</span></cite></div><div><p>That season Celtic finished <b>bottom of their Champions League group</b> with one win. Copenhagen beat Manchester United 4-3 and reached the last 16. The two clubs were level in UEFA's ranking in 2019, at 47th and 48th. By 2024 Copenhagen were 37th and Celtic 59th.</p><span class="src">Sources: <a href="https://celtic365.com/2023/11/world-class-in-many-aspects-lawwells-hollow-claims-last-barely-a-week/">Celtic365, citing the Daily Record, 30 Nov 2023</a>, <a href="https://en.wikipedia.org/wiki/F.C._Copenhagen_in_European_football">Copenhagen in European football</a>, UEFA.com club coefficients</span></div></div>
+<h3 style="margin-top:28px">Then and now</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Club</th><th class="n">UEFA ranking position 2011</th><th class="n">UEFA ranking position 2026</th><th class="n">Revenue 2010/11</th><th class="n">Revenue 2024/25</th><th>In Europe since 2011</th></tr></thead>
+<tbody>
+<tr><td><b>Celtic</b></td><td class="n">54th</td><td class="n hotc">58th</td><td class="n">€60m</td><td class="n">€169m</td><td>Champions League last 16 once (2013). No knockout tie won after Christmas.</td></tr>
+<tr><td><b>Ajax</b></td><td class="n">34th</td><td class="n">41st (17th in 2021)</td><td class="n">€98m</td><td class="n">€178m</td><td>Europa League final 2017. Champions League semi-final 2019, last 16 2022.</td></tr>
+<tr><td><b>Porto</b></td><td class="n">8th</td><td class="n">20th</td><td class="n">not comparable</td><td class="n">€150m</td><td>Europa League winners 2011. Champions League quarter-finals 2015, 2019 and 2021.</td></tr>
+<tr><td><b>Club Brugge</b></td><td class="n">63rd</td><td class="n">23rd</td><td class="n"></td><td class="n"></td><td>Climbed from below Celtic to 23rd. Champions League last 16 in 2025.</td></tr>
+<tr><td><b>Benfica</b></td><td class="n">17th</td><td class="n">14th</td><td class="n"></td><td class="n"></td><td>Two Europa League finals (2013, 2014).</td></tr>
+<tr><td><b>PSV</b></td><td class="n">21st</td><td class="n">26th</td><td class="n"></td><td class="n">€171m</td><td>Back in the top 30 on the same money as Celtic.</td></tr>
+</tbody></table></div>
+<p class="note">UEFA ranking position is the club's place in the table UEFA publishes each summer, sorted by coefficient points over five seasons (2011 and 2026 tables). Revenue excludes player sales for all clubs. Porto's 2024/25 figure is operating revenue from their accounts and includes about €17m from the Club World Cup; earlier Porto figures we found include player sales, so we've left them out. Celtic converted from pounds at that year's rate. <span class="est">Estimate</span> for the conversion only.</p>
+<div class="big">
+<div><strong>×2.8</strong><span>Celtic's revenue growth since 2011, faster than Ajax (×1.8)</span></div>
+<div class="h"><strong>4 places</strong><span>lower in UEFA's club ranking than in 2011. Celtic have never been above 46th since</span></div>
+<div><strong>40 places</strong><span>climbed by Club Brugge in the same years, from below Celtic to 23rd</span></div>
+</div>
+<p>To be fair to the board, Ajax and Porto have both slipped since their peaks, and the Dutch and Portuguese leagues give their champions an easier route into the Champions League. But both stayed far ahead of Celtic in Europe, and Ajax got to a semi-final on a smaller budget. Celtic now earn as much as either and still finish below both.</p>
+
+<h3 style="margin-top:32px">What Celtic's own accounts show</h3>
+<div class="grid2">
+<div>
+<h4>Cash in the bank against money spent on facilities, £m</h4>
+<div class="pk"><span><i class="pw"></i>Cash at 30 June</span><span><i class="po"></i>Spent on property and facilities that year</span></div>
+<div class="rows pair" id="cashcap"></div>
+<p class="note">Cash is gross cash for 2022 to 2026 and net of bank debt for earlier years. Facilities spend is additions to property, plant and equipment, or cash capital spending where that's what was published. It covers everything: stadium, Lennoxtown, Barrowfield and offices. <span class="pub">Published</span></p>
+</div>
+<div class="big" style="margin-top:0">
+<div class="h"><strong>£15m</strong><span>added to Celtic Park in nine years, 2009 to 2018 (£60.8m to £76.0m invested to date, by the club's own count)</span></div>
+<div class="h"><strong>£27m</strong><span>spent on all facilities in the five years to 2026, while cash averaged £65m</span></div>
+<div class="h"><strong>£3.55m</strong><span>paid to the chief executive in 2018/19, the year Celtic lost to AEK Athens. Three times his £1.17m in the Champions League years before</span></div>
+<div><strong>52%</strong><span>of revenue spent on all staff wages in 2024/25, well under UEFA's 70% squad cost limit</span></div>
+</div>
+</div>
+<p class="note">From Celtic plc annual reports (five-year records for 2009 to 2018, remuneration reports for 2013 and 2018) and annual results. The 2018/19 pay figure is as reported from that year's annual report. Full data: <code>data/research/accounts-benchmark/</code>.</p>
 </div></section>
 
 <section class="band" id="board"><div class="in">
@@ -409,6 +550,43 @@ footer .note{color:light-dark(#b7c4bc,#3e4d45)}
 <p class="note">Each quote links to where it was read. Where the date or speaker is inferred, it's marked "check". Lost Champions League income figures are press estimates, not club figures.</p>
 </div></section>
 
+<section class="band alt" id="agm"><div class="in">
+<h2>Fifteen years of the same words</h2>
+<p class="lede">Every year since 2012 the board has told shareholders that the Champions League is the objective. In 9 of the last 13 years it has said it was disappointed to miss it. These aren't bad seasons. They're a pattern.</p>
+<div class="big">
+<div class="h"><strong>0 of 6</strong><span>Champions League qualifying campaigns won since 2017/18</span></div>
+<div class="h"><strong>6 of 38</strong><span>Champions League group or league games won, 2013/14 to 2024/25</span></div>
+<div class="h"><strong>0 of 10</strong><span>knockout ties won after Christmas since 2006</span></div>
+<div class="h"><strong>7</strong><span>group stages finished bottom</span></div>
+</div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Year</th><th>What the board told shareholders</th><th>What happened in Europe</th></tr></thead>
+<tbody>
+<tr><td><b>2012</b></td><td>“The return of Champions League football to Celtic Park this season will undoubtedly provide a substantial boost.” <span class="src"><a href="https://www.lse.co.uk/rns/preliminary-results-9jtvfz1spwm7yj7.html">Peter Lawwell, CEO</a></span></td><td>Champions League last 16, beating Barcelona. The last time Celtic got this far.</td></tr>
+<tr><td><b>2013</b></td><td>2012/13 was about “re-establishing Celtic as a credible force in Europe.” <span class="src"><a href="https://www.investegate.co.uk/announcement/rns/celtic--ccp/preliminary-results/3390554">Lawwell</a></span></td><td>Bottom of the group, 1 win in 6.</td></tr>
+<tr><td><b>2014</b></td><td>“we share the fans' disappointment over the failure to qualify for the group stages of the UEFA Champions League this year.” <span class="src"><a href="https://www.investegate.co.uk/announcement/rns/celtic--ccp/final-results/3759282">Ian Bankier, chairman</a></span></td><td>Out to Maribor (league ranked below Scotland).</td></tr>
+<tr><td><b>2015</b></td><td>Aim to “focus on qualification for the group stages of the UEFA Champions League” <span class="src"><a href="https://www.investegate.co.uk/announcement/rns/celtic--ccp/preliminary-results/4219096">Lawwell</a></span></td><td>Out to Malmö (league ranked below Scotland). Bottom of the Europa League group, no wins.</td></tr>
+<tr><td><b>2016</b></td><td>“qualification for the Group Stages of the UEFA Champions League is of paramount importance.” <span class="src"><a href="https://cdn.celticfc.com/assets/downloads/Celtic_Annual_Report_2016_Web.pdf">Lawwell</a></span></td><td>Bottom of the group, no wins. Lost 7-0 at Barcelona.</td></tr>
+<tr><td><b>2017</b></td><td>The gap is “widening”, so “It is, therefore, vital that we are represented at the highest levels of European football.” <span class="src"><a href="https://www.lse.co.uk/rns/final-results-kvsxrpxhel3m2ek.html">Bankier</a></span></td><td>Conceded 18 in 6 group games. Out of the Europa League last 32.</td></tr>
+<tr><td><b>2018</b></td><td>“Each year, our key football objective is success in all three domestic competitions and in the UEFA Champions League.” <span class="src"><a href="https://www.lse.co.uk/rns/results-for-the-year-ended-30-june-2018-cy6vnzi9wt1l7td.html">Lawwell</a></span></td><td>Out to AEK Athens in qualifying.</td></tr>
+<tr><td><b>2019</b></td><td>“The level of competition in European football continues to intensify” <span class="src"><a href="https://www.skysports.com/football/news/12040/11821309/celtic-announce-11-3m-profit-for-201819-despite-18m-loss-in-revenue/">Lawwell</a></span></td><td>Out to CFR Cluj in qualifying. Europa League last 32.</td></tr>
+<tr><td><b>2020</b></td><td>“Our immediate objective was Champions League qualification”. At the AGM: “We know results in Europe need to be better” <span class="src"><a href="https://www.lse.co.uk/rns/CCP/results-for-the-year-ended-30-june-2020-vcjk2dzb9uz151f.html">Lawwell</a></span></td><td>Lost 1-2 at home to Ferencváros. Bottom of the Europa League group.</td></tr>
+<tr><td><b>2021</b></td><td>Couldn't reach the “lucrative” group stage; aim to progress beyond the Europa League groups (paraphrase) <span class="src"><a href="https://cdn.celticfc.com/assets/downloads/Celtic_Annual_Report_2021.pdf">Bankier and Michael Nicholson</a></span></td><td>Out to Midtjylland. Then out 1-5 to Bodø/Glimt.</td></tr>
+<tr><td><b>2022</b></td><td>“Our task is to be prepared to maximise the opportunities that will evolve” <span class="src"><a href="https://www.stockopedia.com/share-prices/celtic-LON:CCP/news/reg-celtic-plc-results-for-the-year-ended-30-june-2022-urn:newsml:reuters.com:20220920:nRST0472Aa">Bankier</a></span></td><td>Bottom of the group, 2 points, no wins.</td></tr>
+<tr><td><b>2023</b></td><td>“History tells us that we will not always qualify for the Champions League”. At the AGM: “In Europe, it is getting tougher and tougher.” <span class="src"><a href="https://www.lse.co.uk/rns/results-for-the-year-ended-30-june-2023-h972lfj65sndsfl.html">Lawwell, chairman</a></span></td><td>Bottom of the group again, 4 points.</td></tr>
+<tr><td><b>2024</b></td><td>“We are committed to improving in the Champions League” <span class="src"><a href="https://www.ticker.app/lse/CCP/rns/2024-09-16/results-for-the-year-ended-30-june-2024/3887E">Nicholson</a></span></td><td>21st of 36, out 2-3 to Bayern. Best run in a decade.</td></tr>
+<tr><td><b>2025</b></td><td>“Our objective each year is to compete in the Champions League.” “As a Board, we take responsibility for the failure” <span class="src"><a href="https://cdn.celticfc.com/assets/Celtic_plc_Annual_Report_2025.pdf">Nicholson</a></span></td><td>Out on penalties to Kairat Almaty (league ranked 33rd).</td></tr>
+<tr><td><b>2026</b></td><td>“the board made mistakes” (June). The year was “deeply frustrating” (results). <span class="src"><a href="https://www.insideworldfootball.com/2026/09/23/no-champions-league-cash-turns-celtic-from-45-7m-in-the-black-to-6-6m-in-the-red/">Brian Wilson, interim chairman</a></span></td><td>Lost to LASK after leading 4-0 on aggregate.</td></tr>
+</tbody></table></div>
+<h3 style="margin-top:28px">Lessons not learned</h3>
+<ul>
+<li><b>The same objective.</b> “Our objectives … remain success in all three domestic competitions and in the UEFA Champions League” appears in 2016 and 2017, nearly word for word again in 2018, and as “Our objective each year is to compete in the Champions League” in 2025.</li>
+<li><b>The same excuse.</b> A growing gap with richer clubs has been blamed since 2011 (“It gets more difficult all the time for clubs like ourselves”), and again in 2014, 2016, 2017, 2019 and 2023. In that time Celtic's income nearly trebled, and Bodø/Glimt, Ferencváros and Midtjylland overtook Celtic on far less money.</li>
+<li><b>The same disappointment.</b> “Disappointed”, “failure” or “could not” in 2014, 2015, 2016, 2018, 2019, 2020, 2021, 2025 and 2026, under six managers and three chief executives.</li>
+<li><b>Accountability came late.</b> The board first formally took responsibility in September 2025. A year later came a worse exit, to LASK.</li>
+</ul>
+<p class="note">Press coverage of the AGMs is thin and mostly paraphrased, so each year uses the board's own statement in that year's results, the report shareholders vote on at the AGM, plus AGM remarks reported word for word (2020 and 2023). 2011 quote: <a href="https://www.scotsman.com/sport/football/celtic/latest-celtic-news/lawwell-calls-on-uefa-to-widen-access-to-europe-1664651">The Scotsman, 16 Aug 2011</a>. <span class="pub">Published</span> statements; 2021 and 2026 partly paraphrased.</p>
+</div></section>
 <section class="band alt" id="rules"><div class="in">
 <h2>UEFA's rules aren't stopping investment</h2>
 <p class="lede">The club has said its model is "essential as a consequence of the UEFA Sustainability Regulations". On Celtic's own accounts, they pass two of UEFA's three tests by a mile, and stadium and academy spending doesn't count against them.</p>
@@ -536,7 +714,7 @@ footer .note{color:light-dark(#b7c4bc,#3e4d45)}
 <ul>
 <li><b>Champions League football every season.</b></li>
 <li><b>Reach the Champions League last 16 at least twice,</b> and a Europa League quarter-final.</li>
-<li><b>UEFA top 25,</b> where Celtic's revenue says they should be. PSV were level with Celtic in 2022 and are now 26th.</li>
+<li><b>Top 25 in UEFA's club ranking,</b> where Celtic's revenue says they should be. PSV were level with Celtic in 2022 and are now 26th.</li>
 <li><b>The new main stand open:</b> about 70,000 or more capacity, with hospitality, dining and events open 365 days a year.</li>
 <li><b>The best academy in Scotland,</b> producing at least one first-team regular a season and a big sale every few years, as Tierney did.</li>
 </ul>
@@ -551,7 +729,7 @@ footer .note{color:light-dark(#b7c4bc,#3e4d45)}
 <li><b>Celtic Park fully modernised,</b> with the promised hotel and museum finally built.</li>
 <li><b>A squad built to compete, not just to sell:</b> the best players kept through their peak more often, funded by Champions League and stadium income instead of relying on one big sale a year.</li>
 </ul>
-<p class="why">Why it's realistic: Celtic were 24th in Europe as recently as 2007, with less revenue than they have today.</p>
+<p class="why">Why it's realistic: Celtic were 24th in UEFA's club ranking as recently as 2007, with less revenue than they have today.</p>
 </div>
 </div>
 <p class="note">These are the supporters' targets, set from the evidence on this page. They're not club commitments. We'll measure the board against them every season.</p>
@@ -575,6 +753,14 @@ footer .note{color:light-dark(#b7c4bc,#3e4d45)}
 <li><a href="https://444.hu/2025/05/07/kozel-20-milliardbol-gazdalkodott-a-fradi-tavaly-az-atlagber-37-milliora-nott">Ferencváros</a>, <a href="https://nor.deloitte.com/rs/712-CNF-326/images/Toppfotballbarometeret%202025%20-%20Eliteserien.pdf">Bodø/Glimt (Deloitte)</a>, <a href="https://www.idman.biz/en/news/football/113989">Qarabağ</a></li>
 <li>Transfer fees: Transfermarkt and Wikipedia season pages (each fee is linked in the full ledger)</li>
 <li><a href="https://documents.uefa.com/r/UEFA-Club-Licensing-and-Financial-Sustainability-Regulations-2025/Article-94-Squad-cost-rule-Online">UEFA squad cost rule (Article 94)</a>, <a href="https://documents.uefa.com/r/UEFA-Club-Licensing-and-Financial-Sustainability-Regulations-2026/Article-88-Acceptable-deviation-Online">Article 88</a></li>
+</ul>
+<h3>Porto, Ajax and Celtic's historic accounts</h3>
+<ul>
+<li><a href="https://videocelts.com/2011/07/blogs/lawwell-sets-europa-league-target/">Lawwell on Braga and Porto (VideoCelts, July 2011)</a>, <a href="https://www.scotsman.com/sport/football/celtic/would-you-take-rangers-winning-the-league-for-4-years-to-maybe-reach-a-champions-league-semi-peter-lawwell-on-celtic-ambition-kieran-tierney-s-transfer-to-arsenal-and-hotel-and-museum-plans-1-5053237">Lawwell on Ajax at the 2019 AGM (The Scotsman)</a></li>
+<li><a href="https://www.uefa.com/nationalassociations/uefarankings/club/">UEFA club coefficients</a>, 2011 to 2026 tables</li>
+<li><a href="https://stockanalysis.com/quote/ams/AJAX/revenue/">Ajax revenue by year</a>, <a href="https://www.abola.pt/noticias/contas-a-moda-do-porto-2025101622323194521">FC Porto 2024/25 accounts (A Bola)</a></li>
+<li>Celtic plc annual reports <a href="https://etims.net/wp-content/uploads/2014/06/AnnualReport_2013.pdf">2013</a>, <a href="https://cdn.celticfc.com/assets/downloads/SE_notifications/CelticPLC_June2018_Annual_Report.pdf">2018</a>, <a href="https://cdn.celticfc.com/assets/downloads/SE_notifications/Celtic_plc_Annual_Report_30June2020.pdf">2020</a>, <a href="https://cdn.celticfc.com/assets/downloads/Celtic_Annual_Report_2021.pdf">2021</a>; <a href="https://www.lse.co.uk/rns/results-for-the-year-ended-30-june-2023-h972lfj65sndsfl.html">2023 results</a>; <a href="https://stockanalysis.com/quote/aim/CCP/financials/cash-flow-statement/">cash flow 2022 to 2026</a></li>
+<li><a href="https://videocelts.com/2020/01/blogs/latest-news/report-in-the-times-makes-peter-lawwell-the-highest-paid-football-director-in-britain/">Chief executive pay 2018/19, as reported from the 2019 annual report</a></li>
 </ul>
 <h3>Opponents' revenue and the cost of failure</h3>
 <ul>
@@ -638,6 +824,10 @@ const pos=r=>Math.max(0,Math.min(100,(Math.log(300)-Math.log(r))/(Math.log(300)-
 const R=[["Celtic",48,51,1],["Ferencváros",304,35],["Bodø/Glimt",94,33],["Midtjylland",120,50],["Qarabağ",106,62]];
 $('rank').innerHTML=R.map(r=>`<div class="r"><span><b>${r[0]}</b></span><div class="track${r[3]?' c':''}"><span class="a" style="left:${pos(r[1])}%"></span><span class="b" style="left:${pos(r[2])}%"></span></div><span>${r[1]}th → <b>${r[2]}${r[2]%10==1&&r[2]!=11?'st':r[2]%10==2?'nd':r[2]%10==3?'rd':'th'}</b></span></div>`).join('');
 
+// cash vs facilities spend, £m: [year, cash, capex]
+const CC=[["2013",3.8,1.0],["2017",17.9,2.9],["2018",36.1,3.9],["2019",28.6,2.5],["2020",18.2,0.9],["2022",31.9,1.0],["2023",72.3,1.8],["2024",77.2,7.2],["2025",77.3,11.7],["2026",66.4,5.5]];
+$('cashcap').innerHTML=CC.map(c=>`<div class="row"><span><b>${c[0]}</b></span><div><div class="bar b" style="--w:${c[1]/80*100}%"><i style="width:${c[1]/80*100}%"></i><em>£${c[1]}m</em></div><div class="bar" style="--w:${c[2]/80*100}%"><i style="width:${c[2]/80*100}%"></i><em>£${c[2]}m</em></div></div></div>`).join('');
+
 // peers: revenue €m, points
 const P=[["Celtic",169,44,1],["PSV",171,71.25],["Feyenoord",160,71],["Rangers",111,59.25],["Ferencváros",50,51.25],["Bodø/Glimt",29,64],["Qarabağ",19,42.75]];
 $('peers').innerHTML=P.map(p=>`<div class="row"><span><b>${p[0]}</b></span><div><div class="bar b" style="--w:${p[1]/180*100}%"><i style="width:${p[1]/180*100}%"></i><em>€${p[1]}m</em></div><div class="bar${p[3]?' c':''}" style="--w:${p[2]/80*100}%"><i style="width:${p[2]/80*100}%"></i><em>${p[2]} pts</em></div></div></div>`).join('');
@@ -650,7 +840,7 @@ const T=[[9.33,9.65],[12,5.8],[10.7,1.7],[11.4,9.6],[9.6,16.65],[3.1,2.65],[3.9,
 $('sbars').innerHTML=T.map((t,i)=>`<div title="${2006+i}/${String(7+i).padStart(2,'0').slice(-2)}: spent £${t[0]}m, received £${t[1]}m"><span class="u" style="height:${t[1]/45*100}%"></span><span class="d" style="height:${t[0]/45*100}%"></span></div>`).join('');
 
 const PV=[["Christopher Jullien (2019)","£7.0m","Injuries, sold for £0.85m","£6.2m"],["Vasilis Barkas (2020)","£5.0m","Lost his place, left free","£5.0m"],["Albian Ajeti (2020)","£5.0m","Sold for £0.5m","£4.5m"],["Michel-Ange Balikwisha (2025)","£5.0m","398 minutes, then loaned out","not yet known"],["Maik Nawrocki (2023)","£4.3m","Injuries, loaned, sold (fee undisclosed)","not known"],["Derk Boerrigter (2013)","£3.0m","Injuries, left without a fee","£3.0m"],["Teemu Pukki (2013)","£3.0m","Sold to Brøndby for £0.5m","£2.5m"],["Adam Idah (2024)","£8.5m","Sold a year later for about £6m","£2.5m"],["Marco Tilio (2023)","£1.5m","28 minutes played","not known"]];
-$('poor').innerHTML=PV.map(r=>`<tr><td><b>${r[0]}</b></td><td class="n">${r[1]}</td><td>${r[2]}</td><td class="n hotc">${r[3]}</td></tr>`).join('');
+$('poor').innerHTML=PV.map(r=>`<tr><td><b>${r[0]}</b></td><td class="n">${r[1]}</td><td class="n">£${(parseFloat(r[1].slice(1))/4).toFixed(2)}m</td><td>${r[2]}</td><td class="n hotc">${r[3]}</td></tr>`).join('');
 const B=[["Kieran Tierney","Academy","£25.0m","£25.0m"],["Matt O'Riley","£1.5m","£26.0m","£24.5m"],["Moussa Dembélé","£0.5m","£20.0m","£19.5m"],["Jota","£6.4m","£25.0m","£18.6m"],["Nicolas Kühn","£2.8m","£16.5m","£13.7m"],["Kristoffer Ajer","£0.8m","£13.5m","£12.7m"],["Virgil van Dijk","£2.6m","£13.5m","£10.9m"]];
 $('best').innerHTML=B.map(r=>`<tr><td><b>${r[0]}</b></td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td class="n"><b>${r[3]}</b></td></tr>`).join('');
 
@@ -686,6 +876,15 @@ function plot(){const W=svg.clientWidth||800,H=360,L=34,R=W<560?92:110,T=26,B=34
 const ro=new ResizeObserver(plot);ro.observe(svg);plot();
 const fitBars=()=>{for(const b of document.querySelectorAll('.row .bar')){const w=parseFloat(b.style.getPropertyValue('--w'))||0;b.classList.toggle('r',w>62)}};
 const fitObs=new MutationObserver(fitBars);fitObs.observe(document.body,{childList:true,subtree:true});
+const PL=[[2017,"2016/17",1,6.9,2.3],[2018,"2017/18",1,17.3,16.5],[2019,"2018/19",0,11.3,17.7],[2020,"2019/20",0,0.1,24.2],[2021,"2020/21",0,-11.5,9.4],[2022,"2021/22",0,6.1,29.0],[2023,"2022/23",1,40.7,14.4],[2024,"2023/24",1,17.8,6.6],[2025,"2024/25",1,45.7,31.5],[2026,"2025/26",0,-6.6,16.0]];
+(function(){const mn=-25,mx=46,rg=mx-mn,z=(-mn/rg*100).toFixed(2);
+const f=v=>(v<0?"−£":"£")+Math.abs(v).toFixed(1)+"m";
+const bar=(v,c)=>{const n=v<0,hw=(Math.abs(v)/(n?-mn:mx)*100).toFixed(2),ins=hw>60,
+st=ins?(n?`left:4px;color:#fff`:`right:calc(${100-hw}% + 4px);color:${c=="w"?"var(--ink)":"#fff"}`):(n?`right:calc(${hw}% + 4px)`:`left:calc(${hw}% + 4px)`),
+i=`<i class="${c}${n?" neg":""}" style="width:${hw}%"></i>`,lab=`<em style="${st}">${f(v)}</em>`;
+return n?`<div class="pr"><span class="l">${i}${ins?`<em style="right:calc(${hw}% - 4px);transform:translateX(100%);color:#fff;left:auto">${f(v)}</em>`:lab}</span><span class="r"></span></div>`:`<div class="pr"><span class="l"></span><span class="r">${i}${lab}</span></div>`};
+const el=document.getElementById("pl");if(!el)return;el.style.setProperty("--z",z+"%");
+el.innerHTML=PL.map(([y,s,c,p,sa])=>{const o=Math.round((p-sa)*10)/10;return `<div class="yr"><b>${s}${c?" ★":""}<small>FY${y}</small></b><div>${bar(p,"w")}${bar(o,"o")}</div></div>`}).join("")})();
 const M=[["2010/11","Braga",11],["2014/15","Maribor",14],["2015/16","Malmö",14],["2018/19","AEK Athens",18],["2019/20","CFR Cluj",18],["2020/21","Ferencváros",18],["2021/22","Midtjylland",18],["2025/26","Kairat Almaty",25],["2026/27","LASK",20]];
 $('missed').innerHTML=M.map(m=>`<div class="row"><span><b>${m[1]}</b><br><small>${m[0]}</small></span><div class="bar c" style="--w:${m[2]/30*100}%"><i style="width:${m[2]/30*100}%"></i><em>£${m[2]}m</em></div></div>`).join('');
 const TC=[["Fees paid",95.4,""],["Fees recovered (known)",15.9,"b"],["Fees lost (known)",43.2,"c"],["Wages paid (16 players, est.)",18.2,"c"]];
