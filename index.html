@@ -245,6 +245,44 @@ footer li{margin-bottom:9px}
 #cookiebar button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 footer .cookielink{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .concl{max-width:720px;border-left:4px solid var(--g);padding-left:clamp(16px,3vw,28px)}.concl p,.concl li{font-size:clamp(18px,2vw,20px);line-height:1.65}.concl ul{padding-left:22px;margin:0 0 1.3em}.concl li{margin-bottom:10px}
+.tl-key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;color:var(--mute);margin-top:6px}
+.tl-key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.tl-key .tl-ko{background:var(--g)}.tl-key .tl-grp{background:light-dark(#9bc8ae,#3d7a59)}.tl-key .tl-out{background:var(--hot)}
+.tl-nav{display:flex;justify-content:space-between;align-items:center;margin:18px 0 4px}
+.tl-nav .note{margin:0}
+.tl-nav button{display:inline-flex;align-items:center;justify-content:center;padding:0;width:44px;height:44px;margin-left:10px;border-radius:50%;border:2px solid var(--g);background:var(--bg);color:var(--g);cursor:pointer}.tl-nav button svg{display:block}.tl-nav button:disabled{opacity:.35;cursor:default}
+.tl-nav button:focus-visible,.htl:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.htl{--gap:48px;list-style:none;margin:0;padding:6px 0 18px;display:grid;grid-auto-flow:column;column-gap:var(--gap);grid-auto-columns:calc((100% - 3 * var(--gap)) / 4);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth}
+.htl li{scroll-snap-align:start;padding:0}
+@media(max-width:1000px){.htl{--gap:36px;grid-auto-columns:calc((100% - var(--gap)) / 2)}}
+@media(max-width:600px){.htl{--gap:28px;grid-auto-columns:85%}}
+.tl-yr{position:relative;padding-bottom:22px;margin-bottom:14px}
+.tl-yr b{font:800 28px/1 Archivo,sans-serif}
+.tl-yr:after{content:"";position:absolute;left:0;right:calc(-1 * var(--gap));bottom:7px;height:3px;background:var(--line)}
+.tl-yr i{position:absolute;left:0;bottom:0;width:17px;height:17px;border-radius:50%;z-index:1;border:3px solid var(--panel)}
+.tl-ko .tl-yr i{background:var(--g)}.tl-grp .tl-yr i{background:light-dark(#9bc8ae,#3d7a59)}.tl-out .tl-yr i{background:var(--hot)}
+.htl .tl-h{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:0 0 4px}
+.htl .tl-said{font-size:15px;line-height:1.55;margin:0 0 16px}
+.htl .tl-what{font-size:15px;line-height:1.5;margin:0;font-weight:600;padding-left:10px;border-left:3px solid var(--line)}
+.tl-ko .tl-what{border-left-color:var(--g)}.tl-grp .tl-what{border-left-color:light-dark(#9bc8ae,#3d7a59)}.tl-out .tl-what{border-left-color:var(--hot)}
+.ovt{margin:10px 0 40px}
+.ovt-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px}
+.ovt-chips button{font:600 14px Inter,sans-serif;min-height:36px;padding:0 14px;border-radius:18px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.ovt-chips button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.ovt-chips button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+#ovtsvg text{font:12.5px Inter,sans-serif;fill:var(--mute)}
+#ovtsvg .lab{font-weight:700;font-size:13px}
+.slope{margin:0 0 26px;max-width:360px}
+.slope svg{display:block;width:100%;height:auto;overflow:visible}
+.slope text{font:13px Inter,sans-serif;fill:var(--mute)}
+.slope .nm{font-weight:600;fill:var(--ink)}.slope .c{fill:var(--hot)}
+#benchmark .quote{padding:34px 0;column-gap:clamp(24px,5vw,64px)}
+.rules .gauge{display:block;width:100%;max-width:300px;height:auto;margin:14px auto 10px;overflow:visible}
+.gauge text{font:12px Inter,sans-serif;fill:var(--mute)}.gauge .gk{font-weight:700;fill:var(--ink)}.gauge .gv{font:800 22px Archivo,sans-serif;fill:var(--ink)}.gauge .gm{fill:var(--mute)}
+.rules .pass{display:flex;align-items:center;gap:12px;margin:16px 0 12px;font-size:15px}.rules .pass svg{flex:none}
+.rules .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.rules .facts div{background:var(--panel);border-radius:8px;padding:10px 8px;border:0;text-align:center}.rules .facts dt{font-size:12.5px;color:var(--mute)}.rules .facts dd{margin:0;font:800 clamp(15px,1.5vw,19px)/1.2 Archivo,sans-serif;white-space:nowrap}
+.rules .verdict{font-weight:700;font-size:16px;margin:0}.rules .verdict.ok{color:light-dark(var(--g),#7fd3a6)}.rules .verdict.warn{color:var(--hot)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -390,6 +428,13 @@ footer .cookielink{background:none;border:0;padding:0;font:inherit;color:inherit
 <section class="band alt" id="overtaken"><div class="in">
 <h2>They were behind us in 2011. Now they're ahead</h2>
 <p class="lede">In 2011 Celtic were 54th in UEFA's club ranking. Eleven clubs from outside Europe's big five leagues sat below them then and sit above them now. Celtic are 58th.</p>
+<div class="ovt">
+<h3>Ranking position every year, 2011 to 2026</h3>
+<p class="note">Pick a club to compare it with Celtic. Higher on the chart is a better ranking. A line that starts late means the club wasn't in UEFA's ranking before then.</p>
+<div class="ovt-chips" id="ovtchips" role="group" aria-label="Choose a club to compare with Celtic"></div>
+<svg id="ovtsvg" class="ill" role="img" aria-label="Line chart of UEFA club ranking positions from 2011 to 2026 for Celtic and eleven clubs that overtook them" height="380"></svg>
+<p class="note">UEFA five-season club ranking, one table per year (2011 covers 2006/07 to 2010/11, 2026 covers 2021/22 to 2025/26). Scale is logarithmic so the top places get more room. Source: UEFA.com club coefficients. <span class="pub">Published</span></p>
+</div>
 <div class="grid2">
 <div>
 <h3>Ranking position, 2011 and 2026</h3>
@@ -518,16 +563,6 @@ footer .cookielink{background:none;border:0;padding:0;font:inherit;color:inherit
 <div class="seasonbars" id="sbars" role="img" aria-label="Transfer spend and income per season"></div>
 <div class="cumx"><span>2006/07</span><span>2015/16</span><span>2025/26</span></div>
 <p class="note">67 deals had undisclosed fees and are left out, so real spend and income are both higher. 2015/16 is partial.</p>
-<div class="model" id="clmyth" style="margin-top:28px">
-<h3>Myth check: does Celtic spend big once the Champions League money is in?</h3>
-<p>It's one of the oldest lines in the Celtic support. Get to the group stage and the board will open the chequebook. We tested it against every season since 2006/07.</p>
-<p>Celtic do spend more in the seasons when Champions League football is already guaranteed. They also sell more. Across the five seasons they went straight into the group or league phase as champions, they paid out £106m and took in £108m. The spending was paid for by player sales.</p>
-<h4>Average per season, £m. Red: spent. Green: received</h4>
-<div class="rows pair" id="clm"></div>
-<p>When Celtic had to come through qualifying, the reward for getting there was small. Across five campaigns they added about £20m of signings between qualifying and the end of January, roughly £4m a time. Pukki on deadline day in 2013 and Gamboa in 2016 are typical of it.</p>
-<p>Only two seasons saw Celtic spend clearly more than they brought in: 2008/09 (£9m) and 2022/23 (£12m). Even 2024/25, the biggest spending season in 20 years at £40m with Engels, Idah and Jota, was covered by selling O'Riley and Kyogo.</p>
-<p class="note">Known transfer fees only, from our transfer ledger. Undisclosed fees and wages aren't counted. Guaranteed: 2006/07, 2008/09, 2022/23, 2023/24, 2024/25. Had to qualify: 2007/08, 2012/13, 2013/14, 2016/17, 2017/18. No Champions League: the other ten seasons, including 2025/26. <span class="pub">Published fees</span></p>
-</div>
 <div style="margin-top:28px">
 <div>
 <h3>Where the money went</h3>
@@ -633,12 +668,12 @@ footer .cookielink{background:none;border:0;padding:0;font:inherit;color:inherit
 </div></section>
 
 <section class="band alt" id="benchmark"><div class="in">
-<h2>Lawwell compared us to Porto and Ajax. Both left Celtic behind</h2>
+<h2>Lawwell compared us to Porto and Ajax. Celtic still haven't caught either</h2>
 <p class="lede">For 15 years the board has held up Porto and Ajax as the clubs to measure Celtic against. In that time Celtic's income has nearly trebled and caught up with both. The European results haven't come close.</p>
-<div class="quote"><div><blockquote>“Looking at last season's Europa League finalists, Braga and Porto, there's no-one that can tell me that Celtic can't match up well with either of those teams.”</blockquote><cite>Peter Lawwell, chief executive, July 2011 <span class="est">Check</span></cite></div><div><p>Porto ranked 8th in Europe that summer. Celtic were 54th. Fifteen years on, Porto are 20th and Celtic are 58th. Braga, the other club he named, are 33rd.</p><span class="src">Source: <a href="https://videocelts.com/2011/07/blogs/lawwell-sets-europa-league-target/">VideoCelts, 28 Jul 2011</a></span></div></div>
-<div class="quote"><div><blockquote>“Would you take Rangers winning the league for four years to maybe reach a Champions League semi-final?”</blockquote><cite>Peter Lawwell at the 2019 AGM, asked whether Celtic wanted to be an Ajax or a selling club</cite></div><div><p>Ajax reached that semi-final in 2019 on less money than Celtic: €93m revenue in 2017/18 against Celtic's £101.6m (about €115m). The same summer Celtic lost a Champions League qualifier to AEK Athens.</p><span class="src">Sources: <a href="https://www.scotsman.com/sport/football/celtic/would-you-take-rangers-winning-the-league-for-4-years-to-maybe-reach-a-champions-league-semi-peter-lawwell-on-celtic-ambition-kieran-tierney-s-transfer-to-arsenal-and-hotel-and-museum-plans-1-5053237">The Scotsman</a>, <a href="https://stockanalysis.com/quote/ams/AJAX/revenue/">Ajax revenue</a></span></div></div>
-<div class="quote"><div><blockquote>“I don't see any barrier if you compare Celtic to Manchester United or Arsenal, the top clubs down there.”</blockquote><cite>Peter Lawwell, chief executive, 21 November 2014</cite></div><div><p>UEFA ranked Manchester United 6th and Arsenal 9th that year. Celtic were 62nd, three months after losing a Champions League play-off to Maribor. Twelve years on, Celtic are 58th.</p><span class="src">Sources: <a href="https://www.hellorayo.co.uk/clyde/sport/news/biggest-club-lawwell">Clyde 1, 21 Nov 2014</a>, UEFA.com club coefficients</span></div></div>
-<div class="quote"><div><blockquote>“It's not by chance or by luck that we're viewed as one of the best run football clubs in Europe, if not the world.”</blockquote><cite>Peter Lawwell, chairman, AGM, November 2023 <span class="est">Check</span></cite></div><div><p>That season Celtic finished bottom of their Champions League group with one win. Copenhagen beat Manchester United 4-3 and reached the last 16. The two clubs were level in UEFA's ranking in 2019, at 47th and 48th. By 2024 Copenhagen were 37th and Celtic 59th.</p><span class="src">Sources: <a href="https://celtic365.com/2023/11/world-class-in-many-aspects-lawwells-hollow-claims-last-barely-a-week/">Celtic365, citing the Daily Record, 30 Nov 2023</a>, <a href="https://en.wikipedia.org/wiki/F.C._Copenhagen_in_European_football">Copenhagen in European football</a>, UEFA.com club coefficients</span></div></div>
+<div class="quote"><div><blockquote>“Looking at last season's Europa League finalists, Braga and Porto, there's no-one that can tell me that Celtic can't match up well with either of those teams.”</blockquote><cite>Peter Lawwell, chief executive, July 2011 <span class="est">Check</span></cite></div><div><div class="slope" data-then="2011" data-c='[["Porto", 8, 20], ["Braga", 28, 33], ["Celtic", 54, 58]]' role="img" aria-label="UEFA ranking position in 2011 and 2026: Porto 8 then, 20 now; Braga 28 then, 33 now; Celtic 54 then, 58 now"></div><p>Porto ranked 8th in Europe that summer. Celtic were 54th. Fifteen years on, Porto are 20th and Celtic are 58th. Braga, the other club he named, are 33rd.</p><span class="src">Source: <a href="https://videocelts.com/2011/07/blogs/lawwell-sets-europa-league-target/">VideoCelts, 28 Jul 2011</a></span></div></div>
+<div class="quote"><div><blockquote>“Would you take Rangers winning the league for four years to maybe reach a Champions League semi-final?”</blockquote><cite>Peter Lawwell at the 2019 AGM, asked whether Celtic wanted to be an Ajax or a selling club</cite></div><div><div class="slope" data-then="2019" data-c='[["Ajax", 20, 41], ["Celtic", 47, 58]]' role="img" aria-label="UEFA ranking position in 2019 and 2026: Ajax 20 then, 41 now; Celtic 47 then, 58 now"></div><p>Ajax reached that semi-final in 2019 on less money than Celtic: €93m revenue in 2017/18 against Celtic's £101.6m (about €115m). The same summer Celtic lost a Champions League qualifier to AEK Athens.</p><span class="src">Sources: <a href="https://www.scotsman.com/sport/football/celtic/would-you-take-rangers-winning-the-league-for-4-years-to-maybe-reach-a-champions-league-semi-peter-lawwell-on-celtic-ambition-kieran-tierney-s-transfer-to-arsenal-and-hotel-and-museum-plans-1-5053237">The Scotsman</a>, <a href="https://stockanalysis.com/quote/ams/AJAX/revenue/">Ajax revenue</a></span></div></div>
+<div class="quote"><div><blockquote>“I don't see any barrier if you compare Celtic to Manchester United or Arsenal, the top clubs down there.”</blockquote><cite>Peter Lawwell, chief executive, 21 November 2014</cite></div><div><div class="slope" data-then="2014" data-c='[["Man Utd", 6, 21], ["Arsenal", 9, 7], ["Celtic", 62, 58]]' role="img" aria-label="UEFA ranking position in 2014 and 2026: Man Utd 6 then, 21 now; Arsenal 9 then, 7 now; Celtic 62 then, 58 now"></div><p>UEFA ranked Manchester United 6th and Arsenal 9th that year. Celtic were 62nd, three months after losing a Champions League play-off to Maribor. Twelve years on, Celtic are 58th.</p><span class="src">Sources: <a href="https://www.hellorayo.co.uk/clyde/sport/news/biggest-club-lawwell">Clyde 1, 21 Nov 2014</a>, UEFA.com club coefficients</span></div></div>
+<div class="quote"><div><blockquote>“It's not by chance or by luck that we're viewed as one of the best run football clubs in Europe, if not the world.”</blockquote><cite>Peter Lawwell, chairman, AGM, November 2023 <span class="est">Check</span></cite></div><div><div class="slope" data-then="2019" data-c='[["Copenhagen", 48, 47], ["Celtic", 47, 58]]' role="img" aria-label="UEFA ranking position in 2019 and 2026: Copenhagen 48 then, 47 now; Celtic 47 then, 58 now"></div><p>That season Celtic finished bottom of their Champions League group with one win. Copenhagen beat Manchester United 4-3 and reached the last 16. The two clubs were level in UEFA's ranking in 2019, at 47th and 48th. By 2024 Copenhagen were 37th and Celtic 59th.</p><span class="src">Sources: <a href="https://celtic365.com/2023/11/world-class-in-many-aspects-lawwells-hollow-claims-last-barely-a-week/">Celtic365, citing the Daily Record, 30 Nov 2023</a>, <a href="https://en.wikipedia.org/wiki/F.C._Copenhagen_in_European_football">Copenhagen in European football</a>, UEFA.com club coefficients</span></div></div>
 <h3 style="margin-top:28px">Then and now</h3>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Club</th><th class="n">UEFA ranking position 2011</th><th class="n">UEFA ranking position 2026</th><th class="n">Revenue 2010/11</th><th class="n">Revenue 2024/25</th><th>In Europe since 2011</th></tr></thead>
@@ -692,25 +727,115 @@ footer .cookielink{background:none;border:0;padding:0;font:inherit;color:inherit
 <div class="h"><strong>0 of 10</strong><span>knockout ties won after Christmas since 2006</span></div>
 <div class="h"><strong>7</strong><span>group stages finished bottom</span></div>
 </div>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Year</th><th>What the board told shareholders</th><th>What happened in Europe</th></tr></thead>
-<tbody>
-<tr><td><b>2012</b></td><td>“The return of Champions League football to Celtic Park this season will undoubtedly provide a substantial boost.” <span class="src"><a href="https://www.lse.co.uk/rns/preliminary-results-9jtvfz1spwm7yj7.html">Peter Lawwell, CEO</a></span></td><td>Champions League last 16, beating Barcelona. The last time Celtic got this far.</td></tr>
-<tr><td><b>2013</b></td><td>2012/13 was about “re-establishing Celtic as a credible force in Europe.” <span class="src"><a href="https://www.investegate.co.uk/announcement/rns/celtic--ccp/preliminary-results/3390554">Lawwell</a></span></td><td>Bottom of the group, 1 win in 6.</td></tr>
-<tr><td><b>2014</b></td><td>“we share the fans' disappointment over the failure to qualify for the group stages of the UEFA Champions League this year.” <span class="src"><a href="https://www.investegate.co.uk/announcement/rns/celtic--ccp/final-results/3759282">Ian Bankier, chairman</a></span></td><td>Out to Maribor (league ranked below Scotland).</td></tr>
-<tr><td><b>2015</b></td><td>Aim to “focus on qualification for the group stages of the UEFA Champions League” <span class="src"><a href="https://www.investegate.co.uk/announcement/rns/celtic--ccp/preliminary-results/4219096">Lawwell</a></span></td><td>Out to Malmö (league ranked below Scotland). Bottom of the Europa League group, no wins.</td></tr>
-<tr><td><b>2016</b></td><td>“qualification for the Group Stages of the UEFA Champions League is of paramount importance.” <span class="src"><a href="https://cdn.celticfc.com/assets/downloads/Celtic_Annual_Report_2016_Web.pdf">Lawwell</a></span></td><td>Bottom of the group, no wins. Lost 7-0 at Barcelona.</td></tr>
-<tr><td><b>2017</b></td><td>The gap is “widening”, so “It is, therefore, vital that we are represented at the highest levels of European football.” <span class="src"><a href="https://www.lse.co.uk/rns/final-results-kvsxrpxhel3m2ek.html">Bankier</a></span></td><td>Conceded 18 in 6 group games. Out of the Europa League last 32.</td></tr>
-<tr><td><b>2018</b></td><td>“Each year, our key football objective is success in all three domestic competitions and in the UEFA Champions League.” <span class="src"><a href="https://www.lse.co.uk/rns/results-for-the-year-ended-30-june-2018-cy6vnzi9wt1l7td.html">Lawwell</a></span></td><td>Out to AEK Athens in qualifying.</td></tr>
-<tr><td><b>2019</b></td><td>“The level of competition in European football continues to intensify” <span class="src"><a href="https://www.skysports.com/football/news/12040/11821309/celtic-announce-11-3m-profit-for-201819-despite-18m-loss-in-revenue/">Lawwell</a></span></td><td>Out to CFR Cluj in qualifying. Europa League last 32.</td></tr>
-<tr><td><b>2020</b></td><td>“Our immediate objective was Champions League qualification”. At the AGM: “We know results in Europe need to be better” <span class="src"><a href="https://www.lse.co.uk/rns/CCP/results-for-the-year-ended-30-june-2020-vcjk2dzb9uz151f.html">Lawwell</a></span></td><td>Lost 1-2 at home to Ferencváros. Bottom of the Europa League group.</td></tr>
-<tr><td><b>2021</b></td><td>Couldn't reach the “lucrative” group stage; aim to progress beyond the Europa League groups (paraphrase) <span class="src"><a href="https://cdn.celticfc.com/assets/downloads/Celtic_Annual_Report_2021.pdf">Bankier and Michael Nicholson</a></span></td><td>Out to Midtjylland. Then out 1-5 to Bodø/Glimt.</td></tr>
-<tr><td><b>2022</b></td><td>“Our task is to be prepared to maximise the opportunities that will evolve” <span class="src"><a href="https://www.stockopedia.com/share-prices/celtic-LON:CCP/news/reg-celtic-plc-results-for-the-year-ended-30-june-2022-urn:newsml:reuters.com:20220920:nRST0472Aa">Bankier</a></span></td><td>Bottom of the group, 2 points, no wins.</td></tr>
-<tr><td><b>2023</b></td><td>“History tells us that we will not always qualify for the Champions League”. At the AGM: “In Europe, it is getting tougher and tougher.” <span class="src"><a href="https://www.lse.co.uk/rns/results-for-the-year-ended-30-june-2023-h972lfj65sndsfl.html">Lawwell, chairman</a></span></td><td>Bottom of the group again, 4 points.</td></tr>
-<tr><td><b>2024</b></td><td>“We are committed to improving in the Champions League” <span class="src"><a href="https://www.ticker.app/lse/CCP/rns/2024-09-16/results-for-the-year-ended-30-june-2024/3887E">Nicholson</a></span></td><td>21st of 36, out 2-3 to Bayern. Best run in a decade.</td></tr>
-<tr><td><b>2025</b></td><td>“Our objective each year is to compete in the Champions League.” “As a Board, we take responsibility for the failure” <span class="src"><a href="https://cdn.celticfc.com/assets/Celtic_plc_Annual_Report_2025.pdf">Nicholson</a></span></td><td>Out on penalties to Kairat Almaty (league ranked 33rd).</td></tr>
-<tr><td><b>2026</b></td><td>“the board made mistakes” (June). The year was “deeply frustrating” (results). <span class="src"><a href="https://www.insideworldfootball.com/2026/09/23/no-champions-league-cash-turns-celtic-from-45-7m-in-the-black-to-6-6m-in-the-red/">Brian Wilson, interim chairman</a></span></td><td>Lost to LASK after leading 4-0 on aggregate.</td></tr>
-</tbody></table></div>
+<div class="tl-key"><span><i class="tl-ko"></i>Reached a Champions League knockout round</span><span><i class="tl-grp"></i>Champions League group, went no further</span><span><i class="tl-out"></i>Failed to qualify for the Champions League</span></div>
+<div class="tl-nav"><span class="note">Scroll sideways through the years</span><span><button type="button" id="tl-prev" aria-label="Earlier years"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="tl-next" aria-label="Later years"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span></div>
+<ol class="htl" id="htl" tabindex="0" aria-label="What the board said and what happened, 2012 to 2026">
+<li class="tl-ko">
+<div class="tl-yr"><b>2012</b><i></i></div>
+<p class="tl-h">What the board said</p>
+<p class="tl-said">“The return of Champions League football to Celtic Park this season will undoubtedly provide a substantial boost.” <span class="src"><a href="https://www.lse.co.uk/rns/preliminary-results-9jtvfz1spwm7yj7.html">Peter Lawwell, CEO</a></span></p>
+<p class="tl-h">What happened</p>
+<p class="tl-what">Champions League last 16. The last time Celtic got this far.</p>
+</li>
+<li class="tl-grp">
+<div class="tl-yr"><b>2013</b><i></i></div>
+<p class="tl-h">What the board said</p>
+<p class="tl-said">2012/13 was about “re-establishing Celtic as a credible force in Europe.” <span class="src"><a href="https://www.investegate.co.uk/announcement/rns/celtic--ccp/preliminary-results/3390554">Lawwell</a></span></p>
+<p class="tl-h">What happened</p>
+<p class="tl-what">Bottom of the group, 1 win in 6.</p>
+</li>
+<li class="tl-out">
+<div class="tl-yr"><b>2014</b><i></i></div>
+<p class="tl-h">What the board said</p>
+<p class="tl-said">“we share the fans' disappointment over the failure to qualify for the group stages of the UEFA Champions League this year.” <span class="src"><a href="https://www.investegate.co.uk/announcement/rns/celtic--ccp/final-results/3759282">Ian Bankier, chairman</a></span></p>
+<p class="tl-h">What happened</p>
+<p class="tl-what">Out to Maribor (league ranked below Scotland).</p>
+</li>
+<li class="tl-out">
+<div class="tl-yr"><b>2015</b><i></i></div>
+<p class="tl-h">What the board said</p>
+<p class="tl-said">Aim to “focus on qualification for the group stages of the UEFA Champions League” <span class="src"><a href="https://www.investegate.co.uk/announcement/rns/celtic--ccp/preliminary-results/4219096">Lawwell</a></span></p>
+<p class="tl-h">What happened</p>
+<p class="tl-what">Out to Malmö (league ranked below Scotland). Bottom of the Europa League group, no wins.</p>
+</li>
+<li class="tl-grp">
+<div class="tl-yr"><b>2016</b><i></i></div>
+<p class="tl-h">What the board said</p>
+<p class="tl-said">“qualification for the Group Stages of the UEFA Champions League is of paramount importance.” <span class="src"><a href="https://cdn.celticfc.com/assets/downloads/Celtic_Annual_Report_2016_Web.pdf">Lawwell</a></span></p>
+<p class="tl-h">What happened</p>
+<p class="tl-what">Bottom of the group, no wins. Lost 7-0 at Barcelona.</p>
+</li>
+<li class="tl-grp">
+<div class="tl-yr"><b>2017</b><i></i></div>
+<p class="tl-h">What the board said</p>
+<p class="tl-said">The gap is “widening”, so “It is, therefore, vital that we are represented at the highest levels of European football.” <span class="src"><a href="https://www.lse.co.uk/rns/final-results-kvsxrpxhel3m2ek.html">Bankier</a></span></p>
+<p class="tl-h">What happened</p>
+<p class="tl-what">Conceded 18 in 6 group games. Out of the Europa League last 32.</p>
+</li>
+<li class="tl-out">
+<div class="tl-yr"><b>2018</b><i></i></div>
+<p class="tl-h">What the board said</p>
+<p class="tl-said">“Each year, our key football objective is success in all three domestic competitions and in the UEFA Champions League.” <span class="src"><a href="https://www.lse.co.uk/rns/results-for-the-year-ended-30-june-2018-cy6vnzi9wt1l7td.html">Lawwell</a></span></p>
+<p class="tl-h">What happened</p>
+<p class="tl-what">Out to AEK Athens in qualifying.</p>
+</li>
+<li class="tl-out">
+<div class="tl-yr"><b>2019</b><i></i></div>
+<p class="tl-h">What the board said</p>
+<p class="tl-said">“The level of competition in European football continues to intensify” <span class="src"><a href="https://www.skysports.com/football/news/12040/11821309/celtic-announce-11-3m-profit-for-201819-despite-18m-loss-in-revenue/">Lawwell</a></span></p>
+<p class="tl-h">What happened</p>
+<p class="tl-what">Out to CFR Cluj in qualifying. Europa League last 32.</p>
+</li>
+<li class="tl-out">
+<div class="tl-yr"><b>2020</b><i></i></div>
+<p class="tl-h">What the board said</p>
+<p class="tl-said">“Our immediate objective was Champions League qualification”. At the AGM: “We know results in Europe need to be better” <span class="src"><a href="https://www.lse.co.uk/rns/CCP/results-for-the-year-ended-30-june-2020-vcjk2dzb9uz151f.html">Lawwell</a></span></p>
+<p class="tl-h">What happened</p>
+<p class="tl-what">Lost 1-2 at home to Ferencváros. Bottom of the Europa League group.</p>
+</li>
+<li class="tl-out">
+<div class="tl-yr"><b>2021</b><i></i></div>
+<p class="tl-h">What the board said</p>
+<p class="tl-said">Couldn't reach the “lucrative” group stage; aim to progress beyond the Europa League groups (paraphrase) <span class="src"><a href="https://cdn.celticfc.com/assets/downloads/Celtic_Annual_Report_2021.pdf">Bankier and Michael Nicholson</a></span></p>
+<p class="tl-h">What happened</p>
+<p class="tl-what">Out to Midtjylland. Then out 1-5 to Bodø/Glimt.</p>
+</li>
+<li class="tl-grp">
+<div class="tl-yr"><b>2022</b><i></i></div>
+<p class="tl-h">What the board said</p>
+<p class="tl-said">“Our task is to be prepared to maximise the opportunities that will evolve” <span class="src"><a href="https://www.stockopedia.com/share-prices/celtic-LON:CCP/news/reg-celtic-plc-results-for-the-year-ended-30-june-2022-urn:newsml:reuters.com:20220920:nRST0472Aa">Bankier</a></span></p>
+<p class="tl-h">What happened</p>
+<p class="tl-what">Bottom of the group, 2 points, no wins.</p>
+</li>
+<li class="tl-grp">
+<div class="tl-yr"><b>2023</b><i></i></div>
+<p class="tl-h">What the board said</p>
+<p class="tl-said">“History tells us that we will not always qualify for the Champions League”. At the AGM: “In Europe, it is getting tougher and tougher.” <span class="src"><a href="https://www.lse.co.uk/rns/results-for-the-year-ended-30-june-2023-h972lfj65sndsfl.html">Lawwell, chairman</a></span></p>
+<p class="tl-h">What happened</p>
+<p class="tl-what">Bottom of the group again, 4 points.</p>
+</li>
+<li class="tl-ko">
+<div class="tl-yr"><b>2024</b><i></i></div>
+<p class="tl-h">What the board said</p>
+<p class="tl-said">“We are committed to improving in the Champions League” <span class="src"><a href="https://www.ticker.app/lse/CCP/rns/2024-09-16/results-for-the-year-ended-30-june-2024/3887E">Nicholson</a></span></p>
+<p class="tl-h">What happened</p>
+<p class="tl-what">21st of 36, out 2-3 to Bayern. Best run in a decade.</p>
+</li>
+<li class="tl-out">
+<div class="tl-yr"><b>2025</b><i></i></div>
+<p class="tl-h">What the board said</p>
+<p class="tl-said">“Our objective each year is to compete in the Champions League.” “As a Board, we take responsibility for the failure” <span class="src"><a href="https://cdn.celticfc.com/assets/Celtic_plc_Annual_Report_2025.pdf">Nicholson</a></span></p>
+<p class="tl-h">What happened</p>
+<p class="tl-what">Out on penalties to Kairat Almaty (league ranked 33rd).</p>
+</li>
+<li class="tl-out">
+<div class="tl-yr"><b>2026</b><i></i></div>
+<p class="tl-h">What the board said</p>
+<p class="tl-said">“the board made mistakes” (June). The year was “deeply frustrating” (results). <span class="src"><a href="https://www.insideworldfootball.com/2026/09/23/no-champions-league-cash-turns-celtic-from-45-7m-in-the-black-to-6-6m-in-the-red/">Brian Wilson, interim chairman</a></span></p>
+<p class="tl-h">What happened</p>
+<p class="tl-what">Lost to LASK after leading 4-0 on aggregate.</p>
+</li>
+</ol>
 <h3 style="margin-top:28px">Lessons not learned</h3>
 <ul>
 <li>On objectives, the wording barely changes. “Our objectives … remain success in all three domestic competitions and in the UEFA Champions League” appears in 2016 and 2017, nearly word for word again in 2018, and as “Our objective each year is to compete in the Champions League” in 2025.</li>
@@ -724,13 +849,37 @@ footer .cookielink{background:none;border:0;padding:0;font:inherit;color:inherit
 <h2>UEFA's rules leave Celtic plenty of room</h2>
 <p class="lede">The club has said its model is "essential as a consequence of the UEFA Sustainability Regulations". On Celtic's own accounts, they pass two of UEFA's three tests by a mile, and stadium and academy spending doesn't count against them.</p>
 <div class="rules">
-<div><b>Solvency</b><p>No overdue debts and positive equity.</p><p><span class="pub">Published</span> £66.4m cash, £0.1m borrowings, £150.9m equity (June 2026).</p><p><b style="font-size:16px">Comfortably met</p></div>
+<div><b>Solvency</b><p>No overdue debts and positive equity.</p>
+<div class="pass" role="img" aria-label="Solvency: passed"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--g)"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Passed. It's a yes or no test with no sliding scale.</span></div>
+<dl class="facts"><div><dt>Cash</dt><dd>£66.4m</dd></div><div><dt>Borrowings</dt><dd>£0.1m</dd></div><div><dt>Equity</dt><dd>£150.9m</dd></div></dl>
+<p><span class="pub">Published</span> June 2026 accounts.</p><p class="verdict ok">Comfortably met</p></div>
 <div><b>Football earnings</b><p>Three-year losses may not exceed €5m (up to €60m if owners cover it).</p>
-<div class="meter" aria-hidden="true"><i style="width:100%"></i></div>
-<p>Celtic: +£56.9m surplus over three years, about €71m clear of the limit. <span class="est">Estimate</span></p><p><b style="font-size:16px">Comfortably met</p></div>
+<svg class="gauge" viewBox="0 0 240 110" role="img" aria-label="Football earnings: three-year result of plus £56.9 million, about €71 million clear of UEFA's minus €5 million limit">
+<rect x="10.0" y="40" width="86.4" height="18" fill="var(--hotb)"/>
+<rect x="96.4" y="40" width="133.6" height="18" fill="var(--line)"/>
+<rect x="96.4" y="40" width="111.6" height="18" fill="var(--g)"/>
+<line x1="96.4" x2="96.4" y1="30" y2="68" stroke="var(--ink)" stroke-width="3"/>
+<line x1="104.3" x2="104.3" y1="58" y2="64" stroke="var(--mute)"/>
+<text x="92.4" y="24" text-anchor="end" class="gk">−€5m limit</text>
+<text x="208.0" y="24" text-anchor="end" class="gv" style="font-size:15px">+£56.9m</text>
+<text x="10.0" y="80" class="gm">losses</text><text x="230.0" y="80" text-anchor="end" class="gm">profits</text>
+<text x="151.4" y="100" text-anchor="middle" class="gm">€71m clear of the limit</text>
+</svg>
+<p>Celtic: +£56.9m surplus over three years. <span class="est">Estimate</span></p><p class="verdict ok">Comfortably met</p></div>
 <div><b>Squad cost</b><p>Wages, amortisation and agents' fees under 70% of revenue.</p>
-<div class="meter" aria-hidden="true"><i style="width:60%;background:var(--hot)"></i><u style="left:70%"></u></div>
-<p>Celtic: about 56% to 65% in 2025/26, up from about 47% in the Champions League year. <span class="est">Estimate</span></p><p><b style="font-size:16px">Met, with less headroom</p></div>
+<svg class="gauge" viewBox="0 0 240 150" role="img" aria-label="Squad cost gauge: Celtic estimated at 56% to 65% of revenue in 2025/26 against UEFA's 70% limit, up from about 47% in the Champions League year">
+<path d="M28.0 118.0 A92 92 0 0 1 212.0 118.0" fill="none" stroke="var(--line)" stroke-width="18"/>
+<path d="M174.1 43.6 A92 92 0 0 1 212.0 118.0" fill="none" stroke="var(--hotb)" stroke-width="18"/>
+<path d="M137.2 27.6 A92 92 0 0 1 161.8 36.0" fill="none" stroke="var(--hot)" stroke-width="18"/>
+<line x1="162.3" y1="59.8" x2="181.1" y2="33.9" stroke="var(--ink)" stroke-width="3"/>
+<line x1="112.5" y1="38.4" x2="110.6" y2="18.4" stroke="var(--mute)" stroke-width="2" stroke-dasharray="3 2"/>
+<text x="189" y="23" text-anchor="start" class="gk">70% limit</text>
+<text x="109" y="3" text-anchor="middle" class="gm">47%</text>
+<text x="120" y="104" text-anchor="middle" class="gv">56–65%</text>
+<text x="120" y="124" text-anchor="middle" class="gm">2025/26, estimated</text>
+<text x="28" y="140" text-anchor="middle" class="gm">0%</text><text x="212" y="140" text-anchor="middle" class="gm">100%</text>
+</svg>
+<p>Celtic: about 56% to 65% in 2025/26, up from about 47% (dashed mark) in the Champions League year. <span class="est">Estimate</span></p><p class="verdict warn">Met, with less headroom</p></div>
 </div>
 <p style="margin-top:20px">The only rule that bites at all is squad cost, and that one moves with revenue. Champions League football is worth over £30m a year to Celtic: revenue fell £32.6m in the year they missed it. Infrastructure, youth, women's football and community spending are excluded from the football earnings rule (UEFA Article 88).</p>
 <p class="note">UEFA's own figures come from non-public licensing returns. These are estimates from published accounts, assuming player and coach wages are 70% to 85% of total staff costs. FY2026 staff costs (£81.2m) are from a secondary report.</p>
@@ -1003,8 +1152,6 @@ $('poor').innerHTML=PV.map(r=>`<tr><td><b>${r[0]}</b></td><td class="n">${r[1]}<
 const B=[["Kieran Tierney","Academy","£25.0m","£25.0m","£25.0m"],["Matt O'Riley","£1.5m","£26.0m","£24.5m","£25.3m"],["Moussa Dembélé","£0.5m","£20.0m","£19.5m","£19.8m"],["Jota","£6.4m","£25.0m","£18.6m","£19.9m"],["Nicolas Kühn","£2.8m","£16.5m","£13.7m","£14.5m"],["Kristoffer Ajer","£0.8m","£13.5m","£12.7m","£13.4m"],["Virgil van Dijk","£2.6m","£13.5m","£10.9m","£12.4m"]];
 $('best').innerHTML=B.map(r=>`<tr><td><b>${r[0]}</b></td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td class="n"><b>${r[3]}</b></td><td class="n">${r[4]}</td></tr>`).join('');
 
-const CLM=[["Guaranteed CL",21.3,21.7],["Had to qualify",9.5,7.6],["No CL",12.2,17.9]];
-$('clm').innerHTML=CLM.map(c=>`<div class="row"><span><b>${c[0]}</b></span><div><div class="bar c" style="--w:${c[1]/25*100}%"><i style="width:${c[1]/25*100}%"></i><em>£${c[1]}m spent</em></div><div class="bar" style="--w:${c[2]/25*100}%"><i style="width:${c[2]/25*100}%"></i><em>£${c[2]}m received</em></div></div></div>`).join('');
 const WF=[["All transfers",50],["Without O'Riley, Tierney, Jota",-26],["Without the top 5",-63],["Without the top 10",-128]];
 $('wf').innerHTML=WF.map(w=>`<div class="row"><span><b>${w[0]}</b></span><div class="bar${w[1]<0?' c':''}" style="--w:${Math.abs(w[1])/130*100}%"><i style="width:${Math.abs(w[1])/130*100}%"></i><em>${w[1]<0?'−':'+'}£${Math.abs(w[1])}m</em></div></div>`).join('');
 const UCL=[["2006/07",3,0,3,"2nd. Lost last 16 to AC Milan 0-1"],["2007/08",3,0,3,"2nd. Lost last 16 to Barcelona 2-4"],["2008/09",1,2,3,"Bottom"],["2012/13",3,1,2,"2nd. Lost last 16 to Juventus 0-5"],["2013/14",1,0,5,"Bottom"],["2016/17",0,3,3,"Bottom"],["2017/18",1,0,5,"3rd, dropped to Europa League"],["2022/23",0,2,4,"Bottom"],["2023/24",1,1,4,"Bottom"],["2024/25",3,3,2,"21st of 36. Lost play-off to Bayern 2-3"]];
@@ -1099,7 +1246,7 @@ draw(1);
 }
 </script>
 <div id="cookiebar" role="dialog" aria-modal="false" aria-labelledby="cookietitle" hidden>
-<p><b id="cookietitle">Cookies on Bhoys with Vision<br>We'd like to use cookies to count visitors and to show ads that help pay for the site. They're only set if you accept. The site works the same either way.</p>
+<p><b id="cookietitle">Cookies on Bhoys with Vision</b><br>We'd like to use cookies to count visitors and to show ads that help pay for the site. They're only set if you accept. The site works the same either way.</p>
 <div class="cb"><button type="button" class="yes" id="cookieyes">Accept cookies</button><button type="button" class="no" id="cookieno">Reject cookies</button></div>
 </div>
 <script>
@@ -1127,6 +1274,42 @@ document.getElementById('cookieyes').onclick=function(){var was=get();set('yes')
 document.getElementById('cookieno').onclick=function(){var was=get();set('no');bar.hidden=true;deny();if(was==='yes')location.reload()};
 document.getElementById('cookieopen').onclick=function(){bar.hidden=false;document.getElementById('cookieyes').focus()};
 })();
+</script>
+<script>
+(function(){var t=document.getElementById('htl');if(!t)return;function go(d){var li=t.querySelector('li'),g=parseFloat(getComputedStyle(t).columnGap)||0,w=li?li.getBoundingClientRect().width+g:300,n=Math.max(1,Math.round((t.clientWidth+g)/w));t.scrollBy({left:d*w*n,behavior:'smooth'})}
+var pv=document.getElementById('tl-prev'),nx=document.getElementById('tl-next');function upd(){pv.disabled=t.scrollLeft<4;nx.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-4}t.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+document.getElementById('tl-prev').onclick=function(){go(-1)};document.getElementById('tl-next').onclick=function(){go(1)}})();
+</script>
+<script>
+(function(){
+var D=[["Celtic", 54, 63, 62, 62, 55, 54, 48, 47, 47, 46, 46, 51, 57, 59, 59, 58], ["Club Brugge", 63, 61, 63, 69, 51, 47, 53, 50, 37, 57, 41, 44, 30, 25, 24, 23], ["Feyenoord", 108, 129, 123, 134, 95, 102, 89, 68, 71, 90, 68, 42, 35, 30, 26, 27], ["Bodø/Glimt", null, null, null, null, null, null, null, null, null, null, 264, 94, 81, 66, 43, 32], ["Ferencváros", null, 326, 329, 351, 335, 322, 304, 316, 292, 135, 114, 98, 62, 55, 57, 50], ["Viktoria Plzeň", 209, 118, 74, 54, 50, 43, 49, 45, 44, 47, 47, 55, 74, 64, 56, 51], ["Midtjylland", 194, 192, 189, 228, 200, 124, 120, 114, 103, 102, 113, 87, 63, 71, 67, 52], ["PAOK", 109, 72, 73, 60, 53, 56, 61, 49, 65, 73, 77, 63, 67, 51, 52, 53], ["Union SG", null, null, null, null, null, null, null, null, null, null, null, null, 83, 67, 61, 54], ["Red Star Belgrade", 167, 150, 167, 173, 205, 209, 195, 119, 88, 65, 50, 36, 43, 50, 50, 55], ["Dinamo Zagreb", 96, 82, 79, 90, 84, 82, 83, 77, 51, 49, 33, 34, 29, 39, 38, 56], ["Salzburg", 89, 69, 75, 46, 47, 48, 50, 28, 29, 29, 23, 21, 27, 40, 44, 57]],Y0=2011,svg=document.getElementById('ovtsvg'),chips=document.getElementById('ovtchips');if(!svg)return;
+var sel='Club Brugge',NS='http://www.w3.org/2000/svg';
+function ord(n){var s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])}
+D.slice(1).forEach(function(r){var b=document.createElement('button');b.type='button';b.textContent=r[0];b.setAttribute('aria-pressed',r[0]===sel);b.onclick=function(){sel=r[0];chips.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x.textContent===sel)});draw()};chips.appendChild(b)});
+function el(t,a,txt){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;svg.appendChild(e);return e}
+function draw(){var W=svg.clientWidth||800,H=380,m={l:44,r:W<560?54:70,t:16,b:30},iw=W-m.l-m.r,ih=H-m.t-m.b;svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.innerHTML='';
+var lo=Math.log(18),hi=Math.log(380),x=function(i){return m.l+iw*i/15},y=function(r){return m.t+ih*(Math.log(r)-lo)/(hi-lo)};
+[20,50,100,200,350].forEach(function(t){el('line',{x1:m.l,x2:W-m.r,y1:y(t),y2:y(t),stroke:'var(--line)'});el('text',{x:m.l-8,y:y(t)+4,'text-anchor':'end'},ord(t))});
+for(var i=0;i<16;i+=(W<560?5:3)){el('text',{x:x(i),y:H-8,'text-anchor':'middle'},Y0+i)}if(W<560||true){el('text',{x:x(15),y:H-8,'text-anchor':'middle'},2026)}
+function path(r){var d='',pen=false;for(var i=0;i<16;i++){var v=r[i+1];if(v==null){pen=false;continue}d+=(pen?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1);pen=true}return d}
+var order=D.filter(function(r){return r[0]!=='Celtic'&&r[0]!==sel}).concat(D.filter(function(r){return r[0]===sel}),[D[0]]);
+order.forEach(function(r){var c=r[0]==='Celtic'?'var(--hot)':r[0]===sel?'var(--g)':'light-dark(#c3d2c9,#33463b)',w=(r[0]==='Celtic'||r[0]===sel)?3.5:1.5;var p=el('path',{d:path(r),fill:'none',stroke:c,'stroke-width':w,'stroke-linejoin':'round','stroke-linecap':'round'});var t=document.createElementNS(NS,'title');t.textContent=r[0];p.appendChild(t);
+if(r[0]==='Celtic'||r[0]===sel){var o=r[0]==='Celtic'?D.find(function(q){return q[0]===sel}):D[0];var first=r.findIndex(function(v,k){return k>0&&v!=null})-1;[first,15].forEach(function(i){var v=r[i+1];el('circle',{cx:x(i),cy:y(v),r:4.5,fill:c});var ov=o[i+1],up=(ov==null||v<=ov);el('text',{x:i===15?x(i)+8:x(i),y:i===15?y(v)+(up?-2:12):y(v)+(up?-10:18),'text-anchor':i===15?'start':(i===0?'start':'middle'),class:'lab',style:'fill:'+c},ord(v))})}});
+var lc=D[0];}
+draw();if(window.ResizeObserver)new ResizeObserver(draw).observe(svg);else addEventListener('resize',draw);
+})();
+</script>
+<script>
+(function(){function ord(n){var s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])}
+document.querySelectorAll('.slope').forEach(function(box){var C=JSON.parse(box.dataset.c),y0=box.dataset.then,W=360,H=176,L=118,R=W-118,T=26,B=H-12,lo=Math.log(5),hi=Math.log(75);
+function y(r){return T+(B-T)*(Math.log(r)-lo)/(hi-lo)}
+var h='<svg viewBox="0 0 '+W+' '+H+'"><text x="'+L+'" y="12" text-anchor="middle" style="font-weight:700">'+y0+'</text><text x="'+(W/2)+'" y="'+(H+4)+'" text-anchor="middle" style="font-size:12px">UEFA club ranking position</text><text x="'+R+'" y="12" text-anchor="middle" style="font-weight:700">2026</text>'+
+'<line x1="'+L+'" x2="'+L+'" y1="'+(T-6)+'" y2="'+B+'" stroke="var(--line)"/><line x1="'+R+'" x2="'+R+'" y1="'+(T-6)+'" y2="'+B+'" stroke="var(--line)"/>';
+function place(k){var a=C.map(function(c,i){return {i:i,y:y(c[k])}}).sort(function(p,q){return p.y-q.y});for(var j=1;j<a.length;j++)if(a[j].y-a[j-1].y<16)a[j].y=a[j-1].y+16;var o={};a.forEach(function(e){o[e.i]=e.y});return o}
+var P1=place(1),P2=place(2);
+C.forEach(function(c,i){var cel=c[0]==='Celtic',col=cel?'var(--hot)':'var(--g)';h+='<line x1="'+L+'" y1="'+y(c[1])+'" x2="'+R+'" y2="'+y(c[2])+'" stroke="'+col+'" stroke-width="'+(cel?3.5:2.5)+'"/><circle cx="'+L+'" cy="'+y(c[1])+'" r="5" fill="'+col+'"/><circle cx="'+R+'" cy="'+y(c[2])+'" r="5" fill="'+col+'"/>'+
+'<text x="'+(L-10)+'" y="'+(P1[i]+4)+'" text-anchor="end"><tspan class="nm'+(cel?' c':'')+'">'+c[0]+'</tspan> '+ord(c[1])+'</text><text x="'+(R+10)+'" y="'+(P2[i]+4)+'"'+(cel?' class="c" style="font-weight:700"':' style="font-weight:600;fill:var(--ink)"')+'>'+ord(c[2])+'</text>'});
+box.innerHTML=h+'</svg>'})})();
 </script>
 </body>
 </html>
